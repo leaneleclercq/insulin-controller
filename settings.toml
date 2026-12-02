@@ -1,0 +1,26 @@
+# Configuration Insulin Controller
+# Surcharge possible par variables d'environnement préfixées CONTROLLER_
+
+# Google Cloud
+PROJECT_ID = "votre-project-id"
+
+# Pub/Sub
+INJECTION_COMMANDS_TOPIC = "injection-commands"
+
+# Seuils de glycémie (mg/dL)
+HYPO_THRESHOLD = 70.0       # En dessous = hypoglycémie (pas d'injection)
+HYPER_THRESHOLD = 180.0     # Au-dessus = hyperglycémie (déclenche une correction)
+
+# Âge maximal d'une mesure, en minutes (deux intervalles de mesure du CGM)
+MAX_READING_AGE_MINUTES = 10
+
+# Avance tolérée sur l'horloge du contrôleur, en minutes : au-delà, la mesure est datée dans le futur
+MAX_CLOCK_SKEW_MINUTES = 1
+
+# Firestore
+FIRESTORE_DATABASE = "patient-simulator-db"
+
+# Insuline active : un document par patient, iob_tracking/{patient_id},
+# et une commande par document, sous iob_tracking/{patient_id}/commands
+IOB_COLLECTION = "iob_tracking"
+INSULIN_DURATION_MINUTES = 180  # Durée d'action de l'insuline (3 heures)
