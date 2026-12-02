@@ -1,0 +1,18 @@
+# Valeurs par défaut du calcul de dose (paquet insulin_calculator)
+# Ces constantes médicales sont rangées avec le code du calcul
+# Le contrôleur peut les surcharger par variables d'environnement
+
+# ICR (Insulin to Carb Ratio) : 1 unité pour X grammes de glucides
+ICR = 10.0
+
+# ISF (Insulin Sensitivity Factor) : 1 unité fait baisser la glycémie de X mg/dL
+ISF = 50.0
+
+# Glycémie cible en mg/dL
+TARGET = 100.0
+
+# Dose maximale par injection, en unités
+MAX_DOSE = 10.0
+
+# Insuline active maximale, en unités (protection contre l'empilement des doses)
+MAX_IOB = 10.0
