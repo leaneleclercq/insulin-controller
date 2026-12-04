@@ -1,0 +1,1918 @@
+[project]
+name = "insulin-controller"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "cloudevents>=1.12.0",
+    "dynaconf>=3.3.5",
+    "functions-framework>=3.10.2",
+    "google-cloud-firestore>=2.34.1",
+    "google-cloud-pubsub>=2.44.0",
+    "pydantic>=2.14.4",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/leaneleclercq/bolus-controller/.venv/lib/python3.11/site-packages/fastapi/applications.py", line 1224, in __call__
+    await super().__call__(scope, receive, send)
+  File "/Users/leaneleclercq/bolus-controller/.venv/lib/python3.11/site-packages/starlette/applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/leaneleclercq/bolus-controller/.venv/lib/python3.11/site-packages/starlette/middleware/errors.py", line 186, in __call__
+    raise exc
+  File "/Users/leaneleclercq/bolus-controller/.venv/lib/python3.11/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "/Users/leaneleclercq/bolus-controller/.venv/lib/python3.11/site-packages/fastapi/telemetry/_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/leaneleclercq/bolus-controller/.venv/lib/python3.11/site-packages/fastapi/_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/leaneleclercq/bolus-controller/.venv/lib/python3.11/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/leaneleclercq/bolus-controller/.venv/lib/python3.11/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/leaneleclercq/bolus-controller/.venv/lib/python3.11/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/leaneleclercq/bolus-controller/.venv/lib/python3.11/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/leaneleclercq/bolus-controller/.venv/lib/python3.11/site-packages/starlette/routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/leaneleclercq/bolus-controller/.venv/lib/python3.11/site-packages/fastapi/routing.py", line 2929, in app
+    await route.handle(scope, receive, send)
+  File "/Users/leaneleclercq/bolus-controller/.venv/lib/python3.11/site-packages/fastapi/routing.py", line 1375, in handle
+    await super().handle(scope, receive, send)
+  File "/Users/leaneleclercq/bolus-controller/.venv/lib/python3.11/site-packages/starlette/routing.py", line 289, in handle
+    await self.app(scope, receive, send)
+  File "/Users/leaneleclercq/bolus-controller/.venv/lib/python3.11/site-packages/fastapi/routing.py", line 175, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/Users/leaneleclercq/bolus-controller/.venv/lib/python3.11/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/leaneleclercq/bolus-controller/.venv/lib/python3.11/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/leaneleclercq/bolus-controller/.venv/lib/python3.11/site-packages/fastapi/routing.py", line 161, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/Users/leaneleclercq/bolus-controller/.venv/lib/python3.11/site-packages/fastapi/routing.py", line 762, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/leaneleclercq/bolus-controller/.venv/lib/python3.11/site-packages/fastapi/routing.py", line 381, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/leaneleclercq/bolus-controller/.venv/lib/python3.11/site-packages/slowapi/extension.py", line 737, in async_wrapper
+    response = await func(*args, **kwargs)  # type: ignore
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/leaneleclercq/bolus-controller/main.py", line 246, in request_meal_bolus
+    reading = await cgm_client.get("/glucose")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/leaneleclercq/bolus-controller/.venv/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 232, in async_wrapped
+    return await copy(fn, *args, **kwargs)  # type: ignore[type-var]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/leaneleclercq/bolus-controller/.venv/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 126, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/leaneleclercq/bolus-controller/.venv/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 171, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/leaneleclercq/bolus-controller/.venv/lib/python3.11/site-packages/tenacity/_utils.py", line 130, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/leaneleclercq/bolus-controller/.venv/lib/python3.11/site-packages/tenacity/__init__.py", line 483, in exc_check
+    raise retry_exc from fut.exception()
+tenacity.RetryError: RetryError[<Future at 0x1038ff3d0 state=finished raised ConnectError>]
+^CINFO:     Shutting down
+INFO:     Waiting for application shutdown.
+2026-12-02 11:56:55,191 - main - INFO - Arret du Bolus Controller
+INFO:     Application shutdown complete.
+INFO:     Finished server process [46608]
+INFO:     Stopping reloader process [46597]
+leaneleclercq@macbookairdeleane bolus-controller % git add main.py settings.toml pyproject.toml uv.lock .python-version
+git commit -m "feat(bolus): add Bolus Controller with Dynaconf
+
+- Dynaconf configuration with settings.toml
+- ServiceClient with retry logic for CGM and Pump
+- POST /meal-bolus and GET /health endpoints
+- Meal bolus calculation with ICR
+- Correction dose calculation with ISF
+- Pydantic validation for carbs limits
+- Comprehensive error handling"
+
+git push
+[main f0ecdc8] feat(bolus): add Bolus Controller with Dynaconf
+ 5 files changed, 1423 insertions(+)
+ create mode 100644 .python-version
+ create mode 100644 main.py
+ create mode 100644 pyproject.toml
+ create mode 100644 settings.toml
+ create mode 100644 uv.lock
+Enumerating objects: 8, done.
+Counting objects: 100% (8/8), done.
+Delta compression using up to 8 threads
+Compressing objects: 100% (6/6), done.
+Writing objects: 100% (7/7), 70.46 KiB | 8.81 MiB/s, done.
+Total 7 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+To https://github.com/leaneleclercq/bolus-controller.git
+   b58045f..f0ecdc8  main -> main
+leaneleclercq@macbookairdeleane bolus-controller % uv run pytest tests/test_unit.py -v
+============================================================================================= test session starts ==============================================================================================
+platform darwin -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0 -- /Users/leaneleclercq/bolus-controller/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/leaneleclercq/bolus-controller
+configfile: pyproject.toml
+plugins: anyio-4.16.0, asyncio-1.5.0, respx-0.23.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 14 items
+
+tests/test_unit.py::TestMealBolusRequestModel::test_valid_carbs PASSED                                                                                                                                   [  7%]
+tests/test_unit.py::TestMealBolusRequestModel::test_carbs_at_maximum PASSED                                                                                                                              [ 14%]
+tests/test_unit.py::TestMealBolusRequestModel::test_carbs_above_maximum PASSED                                                                                                                           [ 21%]
+tests/test_unit.py::TestMealBolusRequestModel::test_carbs_zero_or_negative PASSED                                                                                                                        [ 28%]
+tests/test_unit.py::TestCalculateMealBolus::test_standard_meal PASSED                                                                                                                                    [ 35%]
+tests/test_unit.py::TestCalculateMealBolus::test_small_meal PASSED                                                                                                                                       [ 42%]
+tests/test_unit.py::TestCalculateMealBolus::test_at_max_dose PASSED                                                                                                                                      [ 50%]
+tests/test_unit.py::TestCalculateMealBolus::test_above_max_dose_capped PASSED                                                                                                                            [ 57%]
+tests/test_unit.py::TestCalculateCorrectionDose::test_below_threshold_no_correction PASSED                                                                                                               [ 64%]
+tests/test_unit.py::TestCalculateCorrectionDose::test_just_below_threshold_no_correction PASSED                                                                                                          [ 71%]
+tests/test_unit.py::TestCalculateCorrectionDose::test_above_threshold_correction PASSED                                                                                                                  [ 78%]
+tests/test_unit.py::TestCalculateCorrectionDose::test_high_glucose_capped PASSED                                                                                                                         [ 85%]
+tests/test_unit.py::TestServiceError::test_error_with_message PASSED                                                                                                                                     [ 92%]
+tests/test_unit.py::TestServiceError::test_error_with_status_code PASSED                                                                                                                                 [100%]
+
+============================================================================================== 14 passed in 0.26s ==============================================================================================
+leaneleclercq@macbookairdeleane bolus-controller % git add tests/ pyproject.toml
+git commit -m "test(unit): add comprehensive unit tests
+
+- 4 tests for MealBolusRequest model validation
+- 4 tests for meal bolus calculation (ICR)
+- 4 tests for correction dose calculation (ISF)
+- 2 tests for ServiceError exception
+
+Coverage: 14 unit tests covering models, algorithms, and exceptions."
+
+git push
+[main 6c91d7c] test(unit): add comprehensive unit tests
+ 2 files changed, 100 insertions(+)
+ create mode 100644 tests/test_unit.py
+Enumerating objects: 7, done.
+Counting objects: 100% (7/7), done.
+Delta compression using up to 8 threads
+Compressing objects: 100% (4/4), done.
+Writing objects: 100% (5/5), 1.48 KiB | 1.48 MiB/s, done.
+Total 5 (delta 2), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (2/2), completed with 2 local objects.
+To https://github.com/leaneleclercq/bolus-controller.git
+   f0ecdc8..6c91d7c  main -> main
+leaneleclercq@macbookairdeleane bolus-controller % uv run pytest tests/test_integration.py -v
+============================================================================================= test session starts ==============================================================================================
+platform darwin -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0 -- /Users/leaneleclercq/bolus-controller/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/leaneleclercq/bolus-controller
+configfile: pyproject.toml
+plugins: anyio-4.16.0, asyncio-1.5.0, respx-0.23.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 11 items
+
+tests/test_integration.py::TestMealBolusEndpoint::test_meal_bolus_success PASSED                                                                                                                         [  9%]
+tests/test_integration.py::TestMealBolusEndpoint::test_meal_bolus_with_correction PASSED                                                                                                                 [ 18%]
+tests/test_integration.py::TestMealBolusEndpoint::test_meal_bolus_exceeds_max_dose PASSED                                                                                                                [ 27%]
+tests/test_integration.py::TestMealBolusEndpoint::test_meal_bolus_invalid_carbs_zero PASSED                                                                                                              [ 36%]
+tests/test_integration.py::TestMealBolusEndpoint::test_meal_bolus_invalid_carbs_negative PASSED                                                                                                          [ 45%]
+tests/test_integration.py::TestMealBolusEndpoint::test_meal_bolus_invalid_carbs_too_high PASSED                                                                                                          [ 54%]
+tests/test_integration.py::TestHealthEndpoint::test_health_check_healthy PASSED                                                                                                                          [ 63%]
+tests/test_integration.py::TestHealthEndpoint::test_health_check_degraded PASSED                                                                                                                         [ 72%]
+tests/test_integration.py::TestHealthEndpoint::test_health_check_degraded_on_http_error PASSED                                                                                                           [ 81%]
+tests/test_integration.py::TestOpenAPI::test_openapi_available PASSED                                                                                                                                    [ 90%]
+tests/test_integration.py::TestOpenAPI::test_openapi_docs_available PASSED                                                                                                                               [100%]
+
+=============================================================================================== warnings summary ===============================================================================================
+.venv/lib/python3.11/site-packages/fastapi/testclient.py:1
+  /Users/leaneleclercq/bolus-controller/.venv/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================================================================================== 11 passed, 1 warning in 0.36s =========================================================================================
+leaneleclercq@macbookairdeleane bolus-controller % git add tests/
+git commit -m "test(integration): add integration tests with respx
+
+- 3 tests for /health endpoint
+- 6 tests for /meal-bolus endpoint (success, correction, errors)
+- 2 tests for OpenAPI documentation
+
+Coverage: 11 integration tests with HTTP mocking."
+
+git push
+[main 43ea4c7] test(integration): add integration tests with respx
+ 1 file changed, 180 insertions(+)
+ create mode 100644 tests/test_integration.py
+Enumerating objects: 6, done.
+Counting objects: 100% (6/6), done.
+Delta compression using up to 8 threads
+Compressing objects: 100% (4/4), done.
+Writing objects: 100% (4/4), 1.70 KiB | 1.71 MiB/s, done.
+Total 4 (delta 1), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (1/1), completed with 1 local object.
+To https://github.com/leaneleclercq/bolus-controller.git
+   6c91d7c..43ea4c7  main -> main
+leaneleclercq@macbookairdeleane bolus-controller % # Récupérer les URLs des services dépendants
+export CGM_URL=$(gcloud run services describe cgm-service --region=europe-west1 --format='value(status.url)')
+export PUMP_URL=$(gcloud run services describe pump-service --region=europe-west1 --format='value(status.url)')
+
+# Depuis la racine du repository bolus-controller
+gcloud run deploy bolus-controller \
+  --source . \
+  --region europe-west1 \
+  --allow-unauthenticated \
+  --set-env-vars="BOLUS_CGM_URL=${CGM_URL},BOLUS_PUMP_URL=${PUMP_URL}"
+Building using Dockerfile and deploying container to Cloud Run service [bolus-controller] in project [woven-voyage-513611-m8] region [europe-west1]
+✓ Building and deploying new service... Done.
+  ✓ Validating configuration...
+  ✓ Uploading sources...
+  ✓ Building Container... Logs are available at [ https://console.cloud.google.
+  com/cloud-build/builds;region=europe-west1/51f8b74e-191f-4406-b47b-d8edf615fb
+  79?project=192328243593 ].
+  ✓ Creating Revision...
+  ✓ Routing traffic...
+  ✓ Setting IAM Policy...
+Done.
+Service [bolus-controller] revision [bolus-controller-00001-xxm] has been deployed and is serving 100 percent of traffic.
+Service URL: https://bolus-controller-192328243593.europe-west1.run.app
+leaneleclercq@macbookairdeleane bolus-controller % # Lire les URLs des services déployés
+export BOLUS_SERVICE_URL=$(gcloud run services describe bolus-controller --region=europe-west1 --format='value(status.url)')
+export PATIENT_URL=$(gcloud run services describe patient-simulator --region=europe-west1 --format='value(status.url)')
+export CGM_URL=$(gcloud run services describe cgm-service --region=europe-west1 --format='value(status.url)')
+echo $BOLUS_SERVICE_URL
+
+# Health check
+curl $BOLUS_SERVICE_URL/health
+https://bolus-controller-wbuiz4mnoq-ew.a.run.app
+{"status":"healthy","service":"Bolus Controller","version":"1.0.0","cgm_url":"https://cgm-service-wbuiz4mnoq-ew.a.run.app","cgm_reachable":true,"pump_url":"https://pump-service-wbuiz4mnoq-ew.a.run.app","pump_reachable":true}%
+leaneleclercq@macbookairdeleane bolus-controller % curl -X POST $PATIENT_URL/consume \
+  -H "Content-Type: application/json" \
+  -d '{"carbs": 60}'
+{"message":"Ajout de 60.0g de glucides"}%
+leaneleclercq@macbookairdeleane bolus-controller % curl $CGM_URL/glucose
+{"value":100.51472258166666,"timestamp":"2026-12-02T10:58:19.622236Z","sensor_id":"CGM-001"}%
+leaneleclercq@macbookairdeleane bolus-controller % curl -X POST $BOLUS_SERVICE_URL/meal-bolus \
+  -H "Content-Type: application/json" \
+  -d '{"carbs": 60}'
+{"carbs":60.0,"glucose_before":100.51472258166666,"meal_dose":6.0,"correction_dose":0.0,"total_dose":6.0,"injection_result":{"message":"Injection de 6.0 unites effectuee","dose":6.0,"injection_result":{"message":"Injection de 6.0 unites"}}}%
+leaneleclercq@macbookairdeleane bolus-controller % curl $PATIENT_URL/status
+{"glucose_level":101.21858838333334,"insulin_active":5.951860226666667,"carbs_active":59.35988148333333,"last_update":"2026-12-02T11:01:30.928513Z"}%
+leaneleclercq@macbookairdeleane bolus-controller % curl -X POST $BOLUS_SERVICE_URL/meal-bolus \
+  -H "Content-Type: application/json" \
+  -d '{"carbs": 150}'
+{"carbs":150.0,"glucose_before":100.51472258166666,"meal_dose":10.0,"correction_dose":0.0,"total_dose":10.0,"injection_result":{"message":"Injection de 10.0 unites effectuee","dose":10.0,"injection_result":{"message":"Injection de 10.0 unites"}}}%
+leaneleclercq@macbookairdeleane bolus-controller % git add .
+git commit -m "feat(bolus): add Bolus Controller with meal bolus calculation
+
+- Meal bolus calculator with ICR (1 UI per 10g carbs)
+- Safety limit MAX_DOSE (10 UI) with user-friendly error message
+- Rate limiting (20/min for manual meal entries)
+- ServiceClient for resilient HTTP calls
+- Environment variable configuration (CGM_URL, PUMP_URL)
+- Logging integre pour observabilite end-to-end
+
+Implements user-initiated meal bolus calculation and injection
+with safety validation."
+
+git push
+[main e0b1e58] feat(bolus): add Bolus Controller with meal bolus calculation
+ 2 files changed, 84 insertions(+)
+ create mode 100644 .dockerignore
+ create mode 100644 Dockerfile
+Enumerating objects: 5, done.
+Counting objects: 100% (5/5), done.
+Delta compression using up to 8 threads
+Compressing objects: 100% (4/4), done.
+Writing objects: 100% (4/4), 1.32 KiB | 1.32 MiB/s, done.
+Total 4 (delta 1), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (1/1), completed with 1 local object.
+To https://github.com/leaneleclercq/bolus-controller.git
+   43ea4c7..e0b1e58  main -> main
+leaneleclercq@macbookairdeleane bolus-controller % # Récupérer l'URL du service déployé
+export BOLUS_SERVICE_URL=$(gcloud run services describe bolus-controller --region=europe-west1 --format='value(status.url)')
+
+# Lancer les tests E2E
+uv run pytest tests/test_e2e.py -v
+============================================================================================= test session starts ==============================================================================================
+platform darwin -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0 -- /Users/leaneleclercq/bolus-controller/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/leaneleclercq/bolus-controller
+configfile: pyproject.toml
+plugins: anyio-4.16.0, asyncio-1.5.0, respx-0.23.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 7 items
+
+tests/test_e2e.py::TestMealBolusEndpointE2E::test_meal_bolus_returns_valid_response PASSED                                                                                                               [ 14%]
+tests/test_e2e.py::TestMealBolusEndpointE2E::test_meal_bolus_validates_carbs PASSED                                                                                                                      [ 28%]
+tests/test_e2e.py::TestMealBolusEndpointE2E::test_meal_bolus_response_time PASSED                                                                                                                        [ 42%]
+tests/test_e2e.py::TestHealthEndpointE2E::test_health_check_returns_valid_response PASSED                                                                                                                [ 57%]
+tests/test_e2e.py::TestHealthEndpointE2E::test_health_check_status_consistency PASSED                                                                                                                    [ 71%]
+tests/test_e2e.py::TestOpenAPIE2E::test_openapi_docs_available PASSED                                                                                                                                    [ 85%]
+tests/test_e2e.py::TestOpenAPIE2E::test_openapi_json_available PASSED                                                                                                                                    [100%]
+
+============================================================================================== 7 passed in 2.29s ===============================================================================================
+leaneleclercq@macbookairdeleane bolus-controller % # Si BOLUS_SERVICE_URL n'est pas déjà définie
+export BOLUS_SERVICE_URL=$(gcloud run services describe bolus-controller --region=europe-west1 --format='value(status.url)')
+
+uv run pytest tests/ -v
+============================================================================================= test session starts ==============================================================================================
+platform darwin -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0 -- /Users/leaneleclercq/bolus-controller/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/leaneleclercq/bolus-controller
+configfile: pyproject.toml
+plugins: anyio-4.16.0, asyncio-1.5.0, respx-0.23.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 32 items
+
+tests/test_e2e.py::TestMealBolusEndpointE2E::test_meal_bolus_returns_valid_response PASSED                                                                                                               [  3%]
+tests/test_e2e.py::TestMealBolusEndpointE2E::test_meal_bolus_validates_carbs PASSED                                                                                                                      [  6%]
+tests/test_e2e.py::TestMealBolusEndpointE2E::test_meal_bolus_response_time PASSED                                                                                                                        [  9%]
+tests/test_e2e.py::TestHealthEndpointE2E::test_health_check_returns_valid_response PASSED                                                                                                                [ 12%]
+tests/test_e2e.py::TestHealthEndpointE2E::test_health_check_status_consistency PASSED                                                                                                                    [ 15%]
+tests/test_e2e.py::TestOpenAPIE2E::test_openapi_docs_available PASSED                                                                                                                                    [ 18%]
+tests/test_e2e.py::TestOpenAPIE2E::test_openapi_json_available PASSED                                                                                                                                    [ 21%]
+tests/test_integration.py::TestMealBolusEndpoint::test_meal_bolus_success PASSED                                                                                                                         [ 25%]
+tests/test_integration.py::TestMealBolusEndpoint::test_meal_bolus_with_correction PASSED                                                                                                                 [ 28%]
+tests/test_integration.py::TestMealBolusEndpoint::test_meal_bolus_exceeds_max_dose PASSED                                                                                                                [ 31%]
+tests/test_integration.py::TestMealBolusEndpoint::test_meal_bolus_invalid_carbs_zero PASSED                                                                                                              [ 34%]
+tests/test_integration.py::TestMealBolusEndpoint::test_meal_bolus_invalid_carbs_negative PASSED                                                                                                          [ 37%]
+tests/test_integration.py::TestMealBolusEndpoint::test_meal_bolus_invalid_carbs_too_high PASSED                                                                                                          [ 40%]
+tests/test_integration.py::TestHealthEndpoint::test_health_check_healthy PASSED                                                                                                                          [ 43%]
+tests/test_integration.py::TestHealthEndpoint::test_health_check_degraded PASSED                                                                                                                         [ 46%]
+tests/test_integration.py::TestHealthEndpoint::test_health_check_degraded_on_http_error PASSED                                                                                                           [ 50%]
+tests/test_integration.py::TestOpenAPI::test_openapi_available PASSED                                                                                                                                    [ 53%]
+tests/test_integration.py::TestOpenAPI::test_openapi_docs_available PASSED                                                                                                                               [ 56%]
+tests/test_unit.py::TestMealBolusRequestModel::test_valid_carbs PASSED                                                                                                                                   [ 59%]
+tests/test_unit.py::TestMealBolusRequestModel::test_carbs_at_maximum PASSED                                                                                                                              [ 62%]
+tests/test_unit.py::TestMealBolusRequestModel::test_carbs_above_maximum PASSED                                                                                                                           [ 65%]
+tests/test_unit.py::TestMealBolusRequestModel::test_carbs_zero_or_negative PASSED                                                                                                                        [ 68%]
+tests/test_unit.py::TestCalculateMealBolus::test_standard_meal PASSED                                                                                                                                    [ 71%]
+tests/test_unit.py::TestCalculateMealBolus::test_small_meal PASSED                                                                                                                                       [ 75%]
+tests/test_unit.py::TestCalculateMealBolus::test_at_max_dose PASSED                                                                                                                                      [ 78%]
+tests/test_unit.py::TestCalculateMealBolus::test_above_max_dose_capped PASSED                                                                                                                            [ 81%]
+tests/test_unit.py::TestCalculateCorrectionDose::test_below_threshold_no_correction PASSED                                                                                                               [ 84%]
+tests/test_unit.py::TestCalculateCorrectionDose::test_just_below_threshold_no_correction PASSED                                                                                                          [ 87%]
+tests/test_unit.py::TestCalculateCorrectionDose::test_above_threshold_correction PASSED                                                                                                                  [ 90%]
+tests/test_unit.py::TestCalculateCorrectionDose::test_high_glucose_capped PASSED                                                                                                                         [ 93%]
+tests/test_unit.py::TestServiceError::test_error_with_message PASSED                                                                                                                                     [ 96%]
+tests/test_unit.py::TestServiceError::test_error_with_status_code PASSED                                                                                                                                 [100%]
+
+=============================================================================================== warnings summary ===============================================================================================
+.venv/lib/python3.11/site-packages/fastapi/testclient.py:1
+  /Users/leaneleclercq/bolus-controller/.venv/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================================================================================== 32 passed, 1 warning in 2.78s =========================================================================================
+leaneleclercq@macbookairdeleane bolus-controller % export PATIENT_URL=$(gcloud run services describe patient-simulator --region=europe-west1 --format='value(status.url)')
+curl -X POST "$PATIENT_URL/reset"
+{"glucose_level":100.0,"insulin_active":0.0,"carbs_active":0.0,"last_update":"2026-12-02T11:04:06.053539Z"}%
+leaneleclercq@macbookairdeleane bolus-controller % git add .
+git commit -m "feat(bolus): complete Bolus Controller"
+git tag -a tp4 -m "TP 4: Bolus Controller"
+git push origin main tp4
+[main 08c67b1] feat(bolus): complete Bolus Controller
+ 2 files changed, 220 insertions(+), 2 deletions(-)
+ create mode 100644 tests/test_e2e.py
+Enumerating objects: 9, done.
+Counting objects: 100% (9/9), done.
+Delta compression using up to 8 threads
+Compressing objects: 100% (6/6), done.
+Writing objects: 100% (6/6), 3.26 KiB | 3.26 MiB/s, done.
+Total 6 (delta 1), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (1/1), completed with 1 local object.
+To https://github.com/leaneleclercq/bolus-controller.git
+   e0b1e58..08c67b1  main -> main
+ * [new tag]         tp4 -> tp4
+leaneleclercq@macbookairdeleane bolus-controller % for SERVICE in patient-simulator cgm-service pump-service bolus-controller; do
+  gcloud run services remove-iam-policy-binding $SERVICE \
+    --region=europe-west1 \
+    --member=allUsers \
+    --role=roles/run.invoker
+done
+Updated IAM policy for service [patient-simulator].
+etag: BwZhpJwb_00=
+version: 1
+Updated IAM policy for service [cgm-service].
+etag: BwZhpJw-AWU=
+version: 1
+Updated IAM policy for service [pump-service].
+etag: BwZhpJxdZ-A=
+version: 1
+Updated IAM policy for service [bolus-controller].
+etag: BwZhpJx3Kj4=
+version: 1
+leaneleclercq@macbookairdeleane bolus-controller % for SERVICE in patient-simulator cgm-service pump-service bolus-controller; do
+  echo "$SERVICE $(curl -s -o /dev/null -w '%{http_code}' "$(gcloud run services describe $SERVICE --region=europe-west1 --format='value(status.url)')/")"
+done
+patient-simulator 200
+cgm-service 404
+pump-service 404
+bolus-controller 404
+leaneleclercq@macbookairdeleane bolus-controller % # Récupérer les URLs des services dépendants
+export CGM_URL=$(gcloud run services describe cgm-service --region=europe-west1 --format='value(status.url)')
+export PUMP_URL=$(gcloud run services describe pump-service --region=europe-west1 --format='value(status.url)')
+
+# Depuis la racine du repository bolus-controller
+gcloud run deploy bolus-controller \
+  --source . \
+  --region europe-west1 \
+  --allow-unauthenticated \
+  --set-env-vars="BOLUS_CGM_URL=${CGM_URL},BOLUS_PUMP_URL=${PUMP_URL}"
+Building using Dockerfile and deploying container to Cloud Run service [bolus-controller] in project [woven-voyage-513611-m8] region [europe-west1]
+✓ Building and deploying... Done.
+  ✓ Validating configuration...
+  ✓ Uploading sources...
+  ✓ Building Container... Logs are available at [ https://console.cloud.google.
+  com/cloud-build/builds;region=europe-west1/f9366ab2-3896-4844-94e6-327eb0afe2
+  3f?project=192328243593 ].
+  ✓ Creating Revision...
+  ✓ Routing traffic...
+  ✓ Setting IAM Policy...
+Done.
+Service [bolus-controller] revision [bolus-controller-00002-svx] has been deployed and is serving 100 percent of traffic.
+Service URL: https://bolus-controller-192328243593.europe-west1.run.app
+leaneleclercq@macbookairdeleane bolus-controller % # Récupérer les URLs des services dépendants
+export CGM_URL=$(gcloud run services describe cgm-service --region=europe-west1 --format='value(status.url)')
+export PUMP_URL=$(gcloud run services describe pump-service --region=europe-west1 --format='value(status.url)')
+
+# Depuis la racine du repository bolus-controller
+gcloud run deploy bolus-controller \
+  --source . \
+  --region europe-west1 \
+  --allow-unauthenticated \
+  --set-env-vars="BOLUS_CGM_URL=${CGM_URL},BOLUS_PUMP_URL=${PUMP_URL}"
+Building using Dockerfile and deploying container to Cloud Run service [bolus-controller] in project [woven-voyage-513611-m8] region [europe-west1]
+✓ Building and deploying... Done.
+  ✓ Validating configuration...
+  ✓ Uploading sources...
+  ✓ Building Container... Logs are available at [ https://console.cloud.google.
+  com/cloud-build/builds;region=europe-west1/ae8738b2-89d7-4d93-9a48-25010a6d2b
+  27?project=192328243593 ].
+  ✓ Creating Revision...
+  ✓ Routing traffic...
+  ✓ Setting IAM Policy...
+Done.
+Service [bolus-controller] revision [bolus-controller-00003-n97] has been deployed and is serving 100 percent of traffic.
+Service URL: https://bolus-controller-192328243593.europe-west1.run.app
+leaneleclercq@macbookairdeleane bolus-controller % gcloud config list
+[compute]
+region = europe-west1
+[core]
+account = leane.leclercq4@gmail.com
+disable_usage_reporting = True
+project = woven-voyage-513611-m8
+
+Your active configuration is: [dexcom-architecture-tp]
+leaneleclercq@macbookairdeleane bolus-controller % gcloud run services add-iam-policy-binding bolus-controller \
+  --region=europe-west1 --member=allUsers --role=roles/run.invoker
+gcloud run services describe bolus-controller --region=europe-west1 --format='value(status.url)'
+Updated IAM policy for service [bolus-controller].
+bindings:
+- members:
+  - allUsers
+  role: roles/run.invoker
+etag: BwZhpw5a69o=
+version: 1
+https://bolus-controller-wbuiz4mnoq-ew.a.run.app
+leaneleclercq@macbookairdeleane bolus-controller % curl -s -o /dev/null -w "%{http_code}\n" $(gcloud run services describe bolus-controller --region=europe-west1 --format='value(status.url)')/health
+200
+leaneleclercq@macbookairdeleane bolus-controller % curl -X POST https://bolus-controller-192328243593.europe-west1.run.app/meal-bolus \
+  -H "Content-Type: application/json" \
+  -d '{"carbs": 60}'
+{"detail":"Erreur interne du service"}%
+leaneleclercq@macbookairdeleane bolus-controller % # Récupérer l'URL du service déployé
+export BOLUS_SERVICE_URL=$(gcloud run services describe bolus-controller --region=europe-west1 --format='value(status.url)')
+
+# Lancer les tests E2E
+uv run pytest tests/test_e2e.py -v
+================================================================================ test session starts ================================================================================
+platform darwin -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0 -- /Users/leaneleclercq/bolus-controller/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/leaneleclercq/bolus-controller
+configfile: pyproject.toml
+plugins: anyio-4.16.0, asyncio-1.5.0, respx-0.23.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 7 items
+
+tests/test_e2e.py::TestMealBolusEndpointE2E::test_meal_bolus_returns_valid_response PASSED                                                                                    [ 14%]
+tests/test_e2e.py::TestMealBolusEndpointE2E::test_meal_bolus_validates_carbs PASSED                                                                                           [ 28%]
+tests/test_e2e.py::TestMealBolusEndpointE2E::test_meal_bolus_response_time PASSED                                                                                             [ 42%]
+tests/test_e2e.py::TestHealthEndpointE2E::test_health_check_returns_valid_response PASSED                                                                                     [ 57%]
+tests/test_e2e.py::TestHealthEndpointE2E::test_health_check_status_consistency PASSED                                                                                         [ 71%]
+tests/test_e2e.py::TestOpenAPIE2E::test_openapi_docs_available PASSED                                                                                                         [ 85%]
+tests/test_e2e.py::TestOpenAPIE2E::test_openapi_json_available PASSED                                                                                                         [100%]
+
+================================================================================= 7 passed in 3.01s =================================================================================
+leaneleclercq@macbookairdeleane bolus-controller % # Si BOLUS_SERVICE_URL n'est pas déjà définie
+export BOLUS_SERVICE_URL=$(gcloud run services describe bolus-controller --region=europe-west1 --format='value(status.url)')
+
+uv run pytest tests/ -v
+================================================================================ test session starts ================================================================================
+platform darwin -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0 -- /Users/leaneleclercq/bolus-controller/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/leaneleclercq/bolus-controller
+configfile: pyproject.toml
+plugins: anyio-4.16.0, asyncio-1.5.0, respx-0.23.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 32 items
+
+tests/test_e2e.py::TestMealBolusEndpointE2E::test_meal_bolus_returns_valid_response PASSED                                                                                    [  3%]
+tests/test_e2e.py::TestMealBolusEndpointE2E::test_meal_bolus_validates_carbs PASSED                                                                                           [  6%]
+tests/test_e2e.py::TestMealBolusEndpointE2E::test_meal_bolus_response_time PASSED                                                                                             [  9%]
+tests/test_e2e.py::TestHealthEndpointE2E::test_health_check_returns_valid_response PASSED                                                                                     [ 12%]
+tests/test_e2e.py::TestHealthEndpointE2E::test_health_check_status_consistency PASSED                                                                                         [ 15%]
+tests/test_e2e.py::TestOpenAPIE2E::test_openapi_docs_available PASSED                                                                                                         [ 18%]
+tests/test_e2e.py::TestOpenAPIE2E::test_openapi_json_available PASSED                                                                                                         [ 21%]
+tests/test_integration.py::TestMealBolusEndpoint::test_meal_bolus_success PASSED                                                                                              [ 25%]
+tests/test_integration.py::TestMealBolusEndpoint::test_meal_bolus_with_correction PASSED                                                                                      [ 28%]
+tests/test_integration.py::TestMealBolusEndpoint::test_meal_bolus_exceeds_max_dose PASSED                                                                                     [ 31%]
+tests/test_integration.py::TestMealBolusEndpoint::test_meal_bolus_invalid_carbs_zero PASSED                                                                                   [ 34%]
+tests/test_integration.py::TestMealBolusEndpoint::test_meal_bolus_invalid_carbs_negative PASSED                                                                               [ 37%]
+tests/test_integration.py::TestMealBolusEndpoint::test_meal_bolus_invalid_carbs_too_high PASSED                                                                               [ 40%]
+tests/test_integration.py::TestHealthEndpoint::test_health_check_healthy PASSED                                                                                               [ 43%]
+tests/test_integration.py::TestHealthEndpoint::test_health_check_degraded PASSED                                                                                              [ 46%]
+tests/test_integration.py::TestHealthEndpoint::test_health_check_degraded_on_http_error PASSED                                                                                [ 50%]
+tests/test_integration.py::TestOpenAPI::test_openapi_available PASSED                                                                                                         [ 53%]
+tests/test_integration.py::TestOpenAPI::test_openapi_docs_available PASSED                                                                                                    [ 56%]
+tests/test_unit.py::TestMealBolusRequestModel::test_valid_carbs PASSED                                                                                                        [ 59%]
+tests/test_unit.py::TestMealBolusRequestModel::test_carbs_at_maximum PASSED                                                                                                   [ 62%]
+tests/test_unit.py::TestMealBolusRequestModel::test_carbs_above_maximum PASSED                                                                                                [ 65%]
+tests/test_unit.py::TestMealBolusRequestModel::test_carbs_zero_or_negative PASSED                                                                                             [ 68%]
+tests/test_unit.py::TestCalculateMealBolus::test_standard_meal PASSED                                                                                                         [ 71%]
+tests/test_unit.py::TestCalculateMealBolus::test_small_meal PASSED                                                                                                            [ 75%]
+tests/test_unit.py::TestCalculateMealBolus::test_at_max_dose PASSED                                                                                                           [ 78%]
+tests/test_unit.py::TestCalculateMealBolus::test_above_max_dose_capped PASSED                                                                                                 [ 81%]
+tests/test_unit.py::TestCalculateCorrectionDose::test_below_threshold_no_correction PASSED                                                                                    [ 84%]
+tests/test_unit.py::TestCalculateCorrectionDose::test_just_below_threshold_no_correction PASSED                                                                               [ 87%]
+tests/test_unit.py::TestCalculateCorrectionDose::test_above_threshold_correction PASSED                                                                                       [ 90%]
+tests/test_unit.py::TestCalculateCorrectionDose::test_high_glucose_capped PASSED                                                                                              [ 93%]
+tests/test_unit.py::TestServiceError::test_error_with_message PASSED                                                                                                          [ 96%]
+tests/test_unit.py::TestServiceError::test_error_with_status_code PASSED                                                                                                      [100%]
+
+================================================================================= warnings summary ==================================================================================
+.venv/lib/python3.11/site-packages/fastapi/testclient.py:1
+  /Users/leaneleclercq/bolus-controller/.venv/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================================================================== 32 passed, 1 warning in 3.26s ===========================================================================
+leaneleclercq@macbookairdeleane bolus-controller % # Récupérer les URLs des services dépendants
+export CGM_URL=$(gcloud run services describe cgm-service --region=europe-west1 --format='value(status.url)')
+export PUMP_URL=$(gcloud run services describe pump-service --region=europe-west1 --format='value(status.url)')
+
+# Depuis la racine du repository bolus-controller
+gcloud run deploy bolus-controller \
+  --source . \
+  --region europe-west1 \
+  --allow-unauthenticated \
+  --set-env-vars="BOLUS_CGM_URL=${CGM_URL},BOLUS_PUMP_URL=${PUMP_URL}"
+Building using Dockerfile and deploying container to Cloud Run service [bolus-controller] in project [woven-voyage-513611-m8] region [europe-west1]
+✓ Building and deploying... Done.
+  ✓ Validating configuration...
+  ✓ Uploading sources...
+  ✓ Building Container... Logs are available at [ https://console.cloud.google.
+  com/cloud-build/builds;region=europe-west1/cab523da-5c3e-4918-8d7d-09c4e81086
+  dc?project=192328243593 ].
+  ✓ Creating Revision...
+  ✓ Routing traffic...
+  ✓ Setting IAM Policy...
+Done.
+Service [bolus-controller] revision [bolus-controller-00004-zmh] has been deployed and is serving 100 percent of traffic.
+Service URL: https://bolus-controller-192328243593.europe-west1.run.app
+leaneleclercq@macbookairdeleane bolus-controller % curl -X POST https://bolus-controller-192328243593.europe-west1.run.app/meal-bolus \
+  -H "Content-Type: application/json" \
+  -d '{"carbs": 60}'
+{"detail":"Erreur interne du service"}%
+leaneleclercq@macbookairdeleane bolus-controller % # Récupérer les URLs des services dépendants
+export CGM_URL=$(gcloud run services describe cgm-service --region=europe-west1 --format='value(status.url)')
+export PUMP_URL=$(gcloud run services describe pump-service --region=europe-west1 --format='value(status.url)')
+
+# Depuis la racine du repository bolus-controller
+gcloud run deploy bolus-controller \
+  --source . \
+  --region europe-west1 \
+  --allow-unauthenticated \
+  --set-env-vars="BOLUS_CGM_URL=${CGM_URL},BOLUS_PUMP_URL=${PUMP_URL}"
+Building using Dockerfile and deploying container to Cloud Run service [bolus-controller] in project [woven-voyage-513611-m8] region [europe-west1]
+✓ Building and deploying... Done.
+  ✓ Validating configuration...
+  ✓ Uploading sources...
+  ✓ Building Container... Logs are available at [ https://console.cloud.google.
+  com/cloud-build/builds;region=europe-west1/6aecb18a-47bb-48cb-98ef-bc37066ca8
+  ab?project=192328243593 ].
+  ✓ Creating Revision...
+  ✓ Routing traffic...
+  ✓ Setting IAM Policy...
+Done.
+Service [bolus-controller] revision [bolus-controller-00005-t57] has been deployed and is serving 100 percent of traffic.
+Service URL: https://bolus-controller-192328243593.europe-west1.run.app
+leaneleclercq@macbookairdeleane bolus-controller % for SERVICE in patient-simulator cgm-service pump-service bolus-controller; do
+  gcloud run services remove-iam-policy-binding $SERVICE \
+    --region=europe-west1 \
+    --member=allUsers \
+    --role=roles/run.invoker
+done
+ERROR: (gcloud.run.services.remove-iam-policy-binding) Policy binding with the specified principal, role, and condition not found!
+ERROR: (gcloud.run.services.remove-iam-policy-binding) Policy binding with the specified principal, role, and condition not found!
+ERROR: (gcloud.run.services.remove-iam-policy-binding) Policy binding with the specified principal, role, and condition not found!
+Updated IAM policy for service [bolus-controller].
+etag: BwZhqBl4KzY=
+version: 1
+leaneleclercq@macbookairdeleane bolus-controller % clear
+leaneleclercq@macbookairdeleane bolus-controller % for SERVICE in patient-simulator cgm-service pump-service; do
+  gcloud run services add-iam-policy-binding $SERVICE \
+    --region=europe-west1 \
+    --member=allUsers \
+    --role=roles/run.invoker
+done
+Updated IAM policy for service [patient-simulator].
+bindings:
+- members:
+  - allUsers
+  role: roles/run.invoker
+etag: BwZhqB1HV0o=
+version: 1
+Updated IAM policy for service [cgm-service].
+bindings:
+- members:
+  - allUsers
+  role: roles/run.invoker
+etag: BwZhqB1dh_Y=
+version: 1
+Updated IAM policy for service [pump-service].
+bindings:
+- members:
+  - allUsers
+  role: roles/run.invoker
+etag: BwZhqB1zQZs=
+version: 1
+leaneleclercq@macbookairdeleane bolus-controller % for SERVICE in patient-simulator cgm-service pump-service; do
+  echo "$SERVICE $(curl -s -o /dev/null -w '%{http_code}' "$(gcloud run services describe $SERVICE --region=europe-west1 --format='value(status.url)')/")"
+done
+patient-simulator 200
+cgm-service 404
+^C%
+leaneleclercq@macbookairdeleane bolus-controller % for SERVICE in patient-simulator cgm-service pump-service; do
+  echo "$SERVICE $(curl -s -o /dev/null -w '%{http_code}' "$(gcloud run services describe $SERVICE --region=europe-west1 --format='value(status.url)')/")"
+done
+patient-simulator 200
+cgm-service 404
+pump-service 000
+leaneleclercq@macbookairdeleane bolus-controller % # Récupérer l'URL du Patient Simulator
+export PATIENT_URL=$(gcloud run services describe patient-simulator --region=europe-west1 --format='value(status.url)')
+
+# Remettre demo-patient à 100 mg/dL, sans insuline ni glucides
+curl -X POST "$PATIENT_URL/reset"
+echo
+
+# Lui donner un repas de 200 g de glucides
+curl -X POST "$PATIENT_URL/consume" \
+  -H "Content-Type: application/json" \
+  -d '{"carbs": 200}'
+echo
+{"glucose_level":100.0,"insulin_active":0.0,"carbs_active":0.0,"last_update":"2026-12-02T15:28:07.016038Z"}
+{"message":"Ajout de 200.0g de glucides"}
+leaneleclercq@macbookairdeleane bolus-controller % gcloud services enable \
+  pubsub.googleapis.com \
+  cloudfunctions.googleapis.com \
+  eventarc.googleapis.com \
+  cloudscheduler.googleapis.com
+Operation "operations/acf.p2-192328243593-7b0a95d6-7c8d-448e-8903-dbfaac7498f7" finished successfully.
+leaneleclercq@macbookairdeleane bolus-controller % gcloud services list --enabled | grep -E "(pubsub|cloudfunctions|eventarc|cloudscheduler)"
+cloudfunctions.googleapis.com        Cloud Functions API
+cloudscheduler.googleapis.com        Cloud Scheduler API
+eventarc.googleapis.com              Eventarc API
+pubsub.googleapis.com                Cloud Pub/Sub API
+leaneleclercq@macbookairdeleane bolus-controller % # Sujet des mesures de glycémie (CGM Service -> Insulin Controller)
+gcloud pubsub topics create glucose-readings
+
+# Sujet des commandes d'injection (Insulin Controller -> Pump Service)
+gcloud pubsub topics create injection-commands
+
+# Vérifier
+gcloud pubsub topics list
+Created topic [projects/woven-voyage-513611-m8/topics/glucose-readings].
+Created topic [projects/woven-voyage-513611-m8/topics/injection-commands].
+---
+name: projects/woven-voyage-513611-m8/topics/injection-commands
+---
+name: projects/woven-voyage-513611-m8/topics/glucose-readings
+leaneleclercq@macbookairdeleane bolus-controller % cd ..
+leaneleclercq@macbookairdeleane ~ % git clone https://github.com/leaneleclercq/insulin-controller.git
+% cd insulin-controller
+Cloning into 'insulin-controller'...
+remote: Enumerating objects: 5, done.
+remote: Counting objects: 100% (5/5), done.
+remote: Compressing objects: 100% (5/5), done.
+remote: Total 5 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+Receiving objects: 100% (5/5), done.
+fg: no current job
+leaneleclercq@macbookairdeleane ~ % cd insulin-controller
+leaneleclercq@macbookairdeleane insulin-controller % # Depuis la racine du dépôt insulin-controller
+uv init --name insulin-controller --python 3.11 --no-package
+
+# Dépendances principales
+uv add functions-framework cloudevents google-cloud-pubsub google-cloud-firestore pydantic dynaconf
+
+# Dépendances de développement (pour les tests)
+uv add --dev pytest httpx
+Initialized project `insulin-controller`
+Using CPython 3.11.2 interpreter at: /usr/local/bin/python3.11
+Creating virtual environment at: .venv
+Resolved 49 packages in 473ms
+Prepared 22 packages in 2.93s
+Installed 48 packages in 88ms
+ + annotated-types==0.8.0
+ + anyio==4.16.0
+ + blinker==1.9.0
+ + certifi==2026.11.20
+ + cffi==2.1.1
+ + charset-normalizer==3.5.3
+ + click==8.5.1
+ + cloudevents==1.12.0
+ + cryptography==51.0.0
+ + deprecation==2.1.0
+ + dynaconf==3.3.5
+ + flask==3.1.3
+ + functions-framework==3.10.2
+ + google-api-core==2.44.0
+ + google-auth==2.63.1
+ + google-cloud-core==2.8.0
+ + google-cloud-firestore==2.34.1
+ + google-cloud-pubsub==2.44.0
+ + googleapis-common-protos==1.76.0
+ + grpc-google-iam-v1==0.14.6
+ + grpcio==1.86.0
+ + grpcio-status==1.86.0
+ + gunicorn==27.0.1
+ + h11==0.16.0
+ + idna==3.20
+ + itsdangerous==2.2.0
+ + jinja2==3.1.6
+ + markupsafe==3.0.4
+ + opentelemetry-api==1.45.3
+ + opentelemetry-sdk==1.45.3
+ + opentelemetry-semantic-conventions==0.66b3
+ + packaging==26.4
+ + proto-plus==1.29.0
+ + protobuf==7.36.2
+ + pyasn1==0.6.5
+ + pyasn1-modules==0.4.2
+ + pycparser==3.12
+ + pydantic==2.14.4
+ + pydantic-core==2.50.5
+ + requests==2.34.2
+ + starlette==1.10.0
+ + typing-extensions==4.16.0
+ + typing-inspection==0.4.5
+ + urllib3==2.8.0
+ + uvicorn==0.55.0
+ + uvicorn-worker==0.4.0
+ + watchdog==7.1.1
+ + werkzeug==3.1.9
+Resolved 56 packages in 89ms
+Installed 6 packages in 15ms
+ + httpcore==1.0.9
+ + httpx==0.29.0
+ + iniconfig==2.3.1
+ + pluggy==1.7.0
+ + pygments==2.21.0
+ + pytest==9.2.0
+leaneleclercq@macbookairdeleane insulin-controller % uv run pytest tests/test_calculator.py -v
+================================================================================ test session starts ================================================================================
+platform darwin -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0 -- /Users/leaneleclercq/insulin-controller/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/leaneleclercq/insulin-controller
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collected 0 items / 1 error
+
+====================================================================================== ERRORS =======================================================================================
+_____________________________________________________________________ ERROR collecting tests/test_calculator.py _____________________________________________________________________
+ImportError while importing test module '/Users/leaneleclercq/insulin-controller/tests/test_calculator.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.11/lib/python3.11/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_calculator.py:4: in <module>
+    from insulin_calculator import (
+E   ImportError: cannot import name 'calculate_meal_bolus' from 'insulin_calculator' (unknown location)
+============================================================================== short test summary info ==============================================================================
+ERROR tests/test_calculator.py
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+================================================================================= 1 error in 0.06s ==================================================================================
+leaneleclercq@macbookairdeleane insulin-controller % ls -la
+total 544
+drwxr-xr-x@ 14 leaneleclercq  staff     448  2 déc.  16:38 .
+drwxr-xr-x+ 73 leaneleclercq  staff    2336  2 déc.  16:33 ..
+drwxr-xr-x@ 12 leaneleclercq  staff     384  2 déc.  16:33 .git
+-rw-r--r--@  1 leaneleclercq  staff    4698  2 déc.  16:33 .gitignore
+drwxr-xr-x@  6 leaneleclercq  staff     192  2 déc.  16:38 .pytest_cache
+-rw-r--r--@  1 leaneleclercq  staff       5  2 déc.  16:34 .python-version
+drwxr-xr-x@  8 leaneleclercq  staff     256  2 déc.  16:34 .venv
+drwxr-xr-x@  3 leaneleclercq  staff      96  2 déc.  16:36 insulin_calculator
+-rw-r--r--@  1 leaneleclercq  staff    1070  2 déc.  16:33 LICENSE
+-rw-r--r--@  1 leaneleclercq  staff      96  2 déc.  16:34 main.py
+-rw-r--r--@  1 leaneleclercq  staff     487  2 déc.  16:37 pyproject.toml
+-rw-r--r--@  1 leaneleclercq  staff     109  2 déc.  16:33 README.md
+drwxr-xr-x@  4 leaneleclercq  staff     128  2 déc.  16:38 tests
+-rw-r--r--@  1 leaneleclercq  staff  247693  2 déc.  16:34 uv.lock
+leaneleclercq@macbookairdeleane insulin-controller % ls -la insulin_calculator
+total 0
+drwxr-xr-x@  3 leaneleclercq  staff   96  2 déc.  16:36 .
+drwxr-xr-x@ 14 leaneleclercq  staff  448  2 déc.  16:38 ..
+drwxr-xr-x@  5 leaneleclercq  staff  160  2 déc.  16:36 insulin_calculator
+leaneleclercq@macbookairdeleane insulin-controller % grep -R -n "def calculate_meal_bolus" insulin_calculator
+insulin_calculator/insulin_calculator/calculator.py:34:def calculate_meal_bolus(carbs: float, icr: float = ICR) -> float:
+leaneleclercq@macbookairdeleane insulin-controller % uv run python -c "import insulin_calculator; print(insulin_calculator.__file__); print(dir(insulin_calculator))"
+None
+['__doc__', '__file__', '__loader__', '__name__', '__package__', '__path__', '__spec__']
+leaneleclercq@macbookairdeleane insulin-controller % ls -la insulin_calculator/insulin_calculator
+total 32
+-rw-r--r--@ 1 leaneleclercq  staff   512  2 déc.  16:36 __init__.py
+drwxr-xr-x@ 5 leaneleclercq  staff   160  2 déc.  16:36 .
+drwxr-xr-x@ 3 leaneleclercq  staff    96  2 déc.  16:36 ..
+-rw-r--r--@ 1 leaneleclercq  staff  4358  2 déc.  16:37 calculator.py
+-rw-r--r--@ 1 leaneleclercq  staff   574  2 déc.  16:36 default.toml
+leaneleclercq@macbookairdeleane insulin-controller % PYTHONPATH="$PWD/insulin_calculator" uv run python -m pytest tests/test_calculator.py -v
+================================================================================ test session starts ================================================================================
+platform darwin -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0 -- /Users/leaneleclercq/insulin-controller/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/leaneleclercq/insulin-controller
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collected 16 items
+
+tests/test_calculator.py::TestMealBolus::test_standard_meal PASSED                                                                                                            [  6%]
+tests/test_calculator.py::TestMealBolus::test_zero_carbs PASSED                                                                                                               [ 12%]
+tests/test_calculator.py::TestMealBolus::test_negative_carbs_raises PASSED                                                                                                    [ 18%]
+tests/test_calculator.py::TestMealBolus::test_custom_icr PASSED                                                                                                               [ 25%]
+tests/test_calculator.py::TestMealBolus::test_invalid_icr_raises PASSED                                                                                                       [ 31%]
+tests/test_calculator.py::TestCorrection::test_no_iob PASSED                                                                                                                  [ 37%]
+tests/test_calculator.py::TestCorrection::test_with_iob PASSED                                                                                                                [ 43%]
+tests/test_calculator.py::TestCorrection::test_iob_covers_all PASSED                                                                                                          [ 50%]
+tests/test_calculator.py::TestCorrection::test_below_target PASSED                                                                                                            [ 56%]
+tests/test_calculator.py::TestCorrection::test_custom_isf PASSED                                                                                                              [ 62%]
+tests/test_calculator.py::TestCorrection::test_custom_target PASSED                                                                                                           [ 68%]
+tests/test_calculator.py::TestCorrection::test_custom_max_dose PASSED                                                                                                         [ 75%]
+tests/test_calculator.py::TestCorrection::test_invalid_parameters_raise PASSED                                                                                                [ 81%]
+tests/test_calculator.py::TestTotalDose::test_meal_and_correction PASSED                                                                                                      [ 87%]
+tests/test_calculator.py::TestTotalDose::test_capped_at_max PASSED                                                                                                            [ 93%]
+tests/test_calculator.py::TestTotalDose::test_custom_parameters PASSED                                                                                                        [100%]
+
+================================================================================ 16 passed in 0.65s =================================================================================
+leaneleclercq@macbookairdeleane insulin-controller % cat pyproject.toml
+[project]
+name = "insulin-controller"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "cloudevents>=1.12.0",
+    "dynaconf>=3.3.5",
+    "functions-framework>=3.10.2",
+    "google-cloud-firestore>=2.34.1",
+    "google-cloud-pubsub>=2.44.0",
+    "pydantic>=2.14.4",
+]
+
+[dependency-groups]
+dev = [
+  UW PICO 5.09                                                                             New Buffer
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                                                  [ Read 24 lines ]
+^G Get Help                   ^O WriteOut                   ^R Read File                  ^Y Prev Pg                    ^K Cut Text                   ^C Cur Pos
+^X Exit                       ^J Justify                    ^W Where is                   ^V Next Pg                    ^U UnCut Text                 ^T To Spell
+  UW PICO 5.09                                                                    File: pyproject.toml                                                                     Modified
+
+pythonpath = ["."][project]
+name = "insulin-controller"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "cloudevents>=1.12.0",
+    "dynaconf>=3.3.5",
+    "functions-framework>=3.10.2",
+    "google-cloud-firestore>=2.34.1",
+    "google-cloud-pubsub>=2.44.0",
+    "pydantic>=2.14.4",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/leaneleclercq/bolus-controller/.venv/lib/python3.11/site-packages/fastapi/applications.py", line 1224, in __call__
+    await super().__call__(scope, receive, send)
+  File "/Users/leaneleclercq/bolus-controller/.venv/lib/python3.11/site-packages/starlette/applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/leaneleclercq/bolus-controller/.venv/lib/python3.11/site-packages/starlette/middleware/errors.py", line 186, in __call__
+    raise exc
+  File "/Users/leaneleclercq/bolus-controller/.venv/lib/python3.11/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "/Users/leaneleclercq/bolus-controller/.venv/lib/python3.11/site-packages/fastapi/telemetry/_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/leaneleclercq/bolus-controller/.venv/lib/python3.11/site-packages/fastapi/_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/leaneleclercq/bolus-controller/.venv/lib/python3.11/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/leaneleclercq/bolus-controller/.venv/lib/python3.11/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/leaneleclercq/bolus-controller/.venv/lib/python3.11/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/leaneleclercq/bolus-controller/.venv/lib/python3.11/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/leaneleclercq/bolus-controller/.venv/lib/python3.11/site-packages/starlette/routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/leaneleclercq/bolus-controller/.venv/lib/python3.11/site-packages/fastapi/routing.py", line 2929, in app
+    await route.handle(scope, receive, send)
+  File "/Users/leaneleclercq/bolus-controller/.venv/lib/python3.11/site-packages/fastapi/routing.py", line 1375, in handle
+    await super().handle(scope, receive, send)
+  File "/Users/leaneleclercq/bolus-controller/.venv/lib/python3.11/site-packages/starlette/routing.py", line 289, in handle
+    await self.app(scope, receive, send)
+  File "/Users/leaneleclercq/bolus-controller/.venv/lib/python3.11/site-packages/fastapi/routing.py", line 175, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/Users/leaneleclercq/bolus-controller/.venv/lib/python3.11/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/leaneleclercq/bolus-controller/.venv/lib/python3.11/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/leaneleclercq/bolus-controller/.venv/lib/python3.11/site-packages/fastapi/routing.py", line 161, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/Users/leaneleclercq/bolus-controller/.venv/lib/python3.11/site-packages/fastapi/routing.py", line 762, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/leaneleclercq/bolus-controller/.venv/lib/python3.11/site-packages/fastapi/routing.py", line 381, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/leaneleclercq/bolus-controller/.venv/lib/python3.11/site-packages/slowapi/extension.py", line 737, in async_wrapper
+    response = await func(*args, **kwargs)  # type: ignore
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/leaneleclercq/bolus-controller/main.py", line 246, in request_meal_bolus
+    reading = await cgm_client.get("/glucose")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/leaneleclercq/bolus-controller/.venv/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 232, in async_wrapped
+    return await copy(fn, *args, **kwargs)  # type: ignore[type-var]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/leaneleclercq/bolus-controller/.venv/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 126, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/leaneleclercq/bolus-controller/.venv/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 171, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/leaneleclercq/bolus-controller/.venv/lib/python3.11/site-packages/tenacity/_utils.py", line 130, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/leaneleclercq/bolus-controller/.venv/lib/python3.11/site-packages/tenacity/__init__.py", line 483, in exc_check
+    raise retry_exc from fut.exception()
+tenacity.RetryError: RetryError[<Future at 0x1038ff3d0 state=finished raised ConnectError>]
+^CINFO:     Shutting down
+INFO:     Waiting for application shutdown.
+2026-12-02 11:56:55,191 - main - INFO - Arret du Bolus Controller
+INFO:     Application shutdown complete.
+INFO:     Finished server process [46608]
+INFO:     Stopping reloader process [46597]
+leaneleclercq@macbookairdeleane bolus-controller % git add main.py settings.toml pyproject.toml uv.lock .python-version
+git commit -m "feat(bolus): add Bolus Controller with Dynaconf
+
+- Dynaconf configuration with settings.toml
+- ServiceClient with retry logic for CGM and Pump
+- POST /meal-bolus and GET /health endpoints
+- Meal bolus calculation with ICR
+- Correction dose calculation with ISF
+- Pydantic validation for carbs limits
+- Comprehensive error handling"
+
+git push
+[main f0ecdc8] feat(bolus): add Bolus Controller with Dynaconf
+ 5 files changed, 1423 insertions(+)
+ create mode 100644 .python-version
+ create mode 100644 main.py
+ create mode 100644 pyproject.toml
+ create mode 100644 settings.toml
+ create mode 100644 uv.lock
+Enumerating objects: 8, done.
+Counting objects: 100% (8/8), done.
+Delta compression using up to 8 threads
+Compressing objects: 100% (6/6), done.
+Writing objects: 100% (7/7), 70.46 KiB | 8.81 MiB/s, done.
+Total 7 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+To https://github.com/leaneleclercq/bolus-controller.git
+   b58045f..f0ecdc8  main -> main
+leaneleclercq@macbookairdeleane bolus-controller % uv run pytest tests/test_unit.py -v
+============================================================================================= test session starts ==============================================================================================
+platform darwin -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0 -- /Users/leaneleclercq/bolus-controller/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/leaneleclercq/bolus-controller
+configfile: pyproject.toml
+plugins: anyio-4.16.0, asyncio-1.5.0, respx-0.23.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 14 items
+
+tests/test_unit.py::TestMealBolusRequestModel::test_valid_carbs PASSED                                                                                                                                   [  7%]
+tests/test_unit.py::TestMealBolusRequestModel::test_carbs_at_maximum PASSED                                                                                                                              [ 14%]
+tests/test_unit.py::TestMealBolusRequestModel::test_carbs_above_maximum PASSED                                                                                                                           [ 21%]
+tests/test_unit.py::TestMealBolusRequestModel::test_carbs_zero_or_negative PASSED                                                                                                                        [ 28%]
+tests/test_unit.py::TestCalculateMealBolus::test_standard_meal PASSED                                                                                                                                    [ 35%]
+tests/test_unit.py::TestCalculateMealBolus::test_small_meal PASSED                                                                                                                                       [ 42%]
+tests/test_unit.py::TestCalculateMealBolus::test_at_max_dose PASSED                                                                                                                                      [ 50%]
+tests/test_unit.py::TestCalculateMealBolus::test_above_max_dose_capped PASSED                                                                                                                            [ 57%]
+tests/test_unit.py::TestCalculateCorrectionDose::test_below_threshold_no_correction PASSED                                                                                                               [ 64%]
+tests/test_unit.py::TestCalculateCorrectionDose::test_just_below_threshold_no_correction PASSED                                                                                                          [ 71%]
+tests/test_unit.py::TestCalculateCorrectionDose::test_above_threshold_correction PASSED                                                                                                                  [ 78%]
+tests/test_unit.py::TestCalculateCorrectionDose::test_high_glucose_capped PASSED                                                                                                                         [ 85%]
+tests/test_unit.py::TestServiceError::test_error_with_message PASSED                                                                                                                                     [ 92%]
+tests/test_unit.py::TestServiceError::test_error_with_status_code PASSED                                                                                                                                 [100%]
+
+============================================================================================== 14 passed in 0.26s ==============================================================================================
+leaneleclercq@macbookairdeleane bolus-controller % git add tests/ pyproject.toml
+git commit -m "test(unit): add comprehensive unit tests
+
+- 4 tests for MealBolusRequest model validation
+- 4 tests for meal bolus calculation (ICR)
+- 4 tests for correction dose calculation (ISF)
+- 2 tests for ServiceError exception
+
+Coverage: 14 unit tests covering models, algorithms, and exceptions."
+
+git push
+[main 6c91d7c] test(unit): add comprehensive unit tests
+ 2 files changed, 100 insertions(+)
+ create mode 100644 tests/test_unit.py
+Enumerating objects: 7, done.
+Counting objects: 100% (7/7), done.
+Delta compression using up to 8 threads
+Compressing objects: 100% (4/4), done.
+Writing objects: 100% (5/5), 1.48 KiB | 1.48 MiB/s, done.
+Total 5 (delta 2), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (2/2), completed with 2 local objects.
+To https://github.com/leaneleclercq/bolus-controller.git
+   f0ecdc8..6c91d7c  main -> main
+leaneleclercq@macbookairdeleane bolus-controller % uv run pytest tests/test_integration.py -v
+============================================================================================= test session starts ==============================================================================================
+platform darwin -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0 -- /Users/leaneleclercq/bolus-controller/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/leaneleclercq/bolus-controller
+configfile: pyproject.toml
+plugins: anyio-4.16.0, asyncio-1.5.0, respx-0.23.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 11 items
+
+tests/test_integration.py::TestMealBolusEndpoint::test_meal_bolus_success PASSED                                                                                                                         [  9%]
+tests/test_integration.py::TestMealBolusEndpoint::test_meal_bolus_with_correction PASSED                                                                                                                 [ 18%]
+tests/test_integration.py::TestMealBolusEndpoint::test_meal_bolus_exceeds_max_dose PASSED                                                                                                                [ 27%]
+tests/test_integration.py::TestMealBolusEndpoint::test_meal_bolus_invalid_carbs_zero PASSED                                                                                                              [ 36%]
+tests/test_integration.py::TestMealBolusEndpoint::test_meal_bolus_invalid_carbs_negative PASSED                                                                                                          [ 45%]
+tests/test_integration.py::TestMealBolusEndpoint::test_meal_bolus_invalid_carbs_too_high PASSED                                                                                                          [ 54%]
+tests/test_integration.py::TestHealthEndpoint::test_health_check_healthy PASSED                                                                                                                          [ 63%]
+tests/test_integration.py::TestHealthEndpoint::test_health_check_degraded PASSED                                                                                                                         [ 72%]
+tests/test_integration.py::TestHealthEndpoint::test_health_check_degraded_on_http_error PASSED                                                                                                           [ 81%]
+tests/test_integration.py::TestOpenAPI::test_openapi_available PASSED                                                                                                                                    [ 90%]
+tests/test_integration.py::TestOpenAPI::test_openapi_docs_available PASSED                                                                                                                               [100%]
+
+=============================================================================================== warnings summary ===============================================================================================
+.venv/lib/python3.11/site-packages/fastapi/testclient.py:1
+  /Users/leaneleclercq/bolus-controller/.venv/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================================================================================== 11 passed, 1 warning in 0.36s =========================================================================================
+leaneleclercq@macbookairdeleane bolus-controller % git add tests/
+git commit -m "test(integration): add integration tests with respx
+
+- 3 tests for /health endpoint
+- 6 tests for /meal-bolus endpoint (success, correction, errors)
+- 2 tests for OpenAPI documentation
+
+Coverage: 11 integration tests with HTTP mocking."
+
+git push
+[main 43ea4c7] test(integration): add integration tests with respx
+ 1 file changed, 180 insertions(+)
+ create mode 100644 tests/test_integration.py
+Enumerating objects: 6, done.
+Counting objects: 100% (6/6), done.
+Delta compression using up to 8 threads
+Compressing objects: 100% (4/4), done.
+Writing objects: 100% (4/4), 1.70 KiB | 1.71 MiB/s, done.
+Total 4 (delta 1), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (1/1), completed with 1 local object.
+To https://github.com/leaneleclercq/bolus-controller.git
+   6c91d7c..43ea4c7  main -> main
+leaneleclercq@macbookairdeleane bolus-controller % # Récupérer les URLs des services dépendants
+export CGM_URL=$(gcloud run services describe cgm-service --region=europe-west1 --format='value(status.url)')
+export PUMP_URL=$(gcloud run services describe pump-service --region=europe-west1 --format='value(status.url)')
+
+# Depuis la racine du repository bolus-controller
+gcloud run deploy bolus-controller \
+  --source . \
+  --region europe-west1 \
+  --allow-unauthenticated \
+  --set-env-vars="BOLUS_CGM_URL=${CGM_URL},BOLUS_PUMP_URL=${PUMP_URL}"
+Building using Dockerfile and deploying container to Cloud Run service [bolus-controller] in project [woven-voyage-513611-m8] region [europe-west1]
+✓ Building and deploying new service... Done.
+  ✓ Validating configuration...
+  ✓ Uploading sources...
+  ✓ Building Container... Logs are available at [ https://console.cloud.google.
+  com/cloud-build/builds;region=europe-west1/51f8b74e-191f-4406-b47b-d8edf615fb
+  79?project=192328243593 ].
+  ✓ Creating Revision...
+  ✓ Routing traffic...
+  ✓ Setting IAM Policy...
+Done.
+Service [bolus-controller] revision [bolus-controller-00001-xxm] has been deployed and is serving 100 percent of traffic.
+Service URL: https://bolus-controller-192328243593.europe-west1.run.app
+leaneleclercq@macbookairdeleane bolus-controller % # Lire les URLs des services déployés
+export BOLUS_SERVICE_URL=$(gcloud run services describe bolus-controller --region=europe-west1 --format='value(status.url)')
+export PATIENT_URL=$(gcloud run services describe patient-simulator --region=europe-west1 --format='value(status.url)')
+export CGM_URL=$(gcloud run services describe cgm-service --region=europe-west1 --format='value(status.url)')
+echo $BOLUS_SERVICE_URL
+
+# Health check
+curl $BOLUS_SERVICE_URL/health
+https://bolus-controller-wbuiz4mnoq-ew.a.run.app
+{"status":"healthy","service":"Bolus Controller","version":"1.0.0","cgm_url":"https://cgm-service-wbuiz4mnoq-ew.a.run.app","cgm_reachable":true,"pump_url":"https://pump-service-wbuiz4mnoq-ew.a.run.app","pump_reachable":true}%
+leaneleclercq@macbookairdeleane bolus-controller % curl -X POST $PATIENT_URL/consume \
+  -H "Content-Type: application/json" \
+  -d '{"carbs": 60}'
+{"message":"Ajout de 60.0g de glucides"}%
+leaneleclercq@macbookairdeleane bolus-controller % curl $CGM_URL/glucose
+{"value":100.51472258166666,"timestamp":"2026-12-02T10:58:19.622236Z","sensor_id":"CGM-001"}%
+leaneleclercq@macbookairdeleane bolus-controller % curl -X POST $BOLUS_SERVICE_URL/meal-bolus \
+  -H "Content-Type: application/json" \
+  -d '{"carbs": 60}'
+{"carbs":60.0,"glucose_before":100.51472258166666,"meal_dose":6.0,"correction_dose":0.0,"total_dose":6.0,"injection_result":{"message":"Injection de 6.0 unites effectuee","dose":6.0,"injection_result":{"message":"Injection de 6.0 unites"}}}%
+leaneleclercq@macbookairdeleane bolus-controller % curl $PATIENT_URL/status
+{"glucose_level":101.21858838333334,"insulin_active":5.951860226666667,"carbs_active":59.35988148333333,"last_update":"2026-12-02T11:01:30.928513Z"}%
+leaneleclercq@macbookairdeleane bolus-controller % curl -X POST $BOLUS_SERVICE_URL/meal-bolus \
+  -H "Content-Type: application/json" \
+  -d '{"carbs": 150}'
+{"carbs":150.0,"glucose_before":100.51472258166666,"meal_dose":10.0,"correction_dose":0.0,"total_dose":10.0,"injection_result":{"message":"Injection de 10.0 unites effectuee","dose":10.0,"injection_result":{"message":"Injection de 10.0 unites"}}}%
+leaneleclercq@macbookairdeleane bolus-controller % git add .
+git commit -m "feat(bolus): add Bolus Controller with meal bolus calculation
+
+- Meal bolus calculator with ICR (1 UI per 10g carbs)
+- Safety limit MAX_DOSE (10 UI) with user-friendly error message
+- Rate limiting (20/min for manual meal entries)
+- ServiceClient for resilient HTTP calls
+- Environment variable configuration (CGM_URL, PUMP_URL)
+- Logging integre pour observabilite end-to-end
+
+Implements user-initiated meal bolus calculation and injection
+with safety validation."
+
+git push
+[main e0b1e58] feat(bolus): add Bolus Controller with meal bolus calculation
+ 2 files changed, 84 insertions(+)
+ create mode 100644 .dockerignore
+ create mode 100644 Dockerfile
+Enumerating objects: 5, done.
+Counting objects: 100% (5/5), done.
+Delta compression using up to 8 threads
+Compressing objects: 100% (4/4), done.
+Writing objects: 100% (4/4), 1.32 KiB | 1.32 MiB/s, done.
+Total 4 (delta 1), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (1/1), completed with 1 local object.
+To https://github.com/leaneleclercq/bolus-controller.git
+   43ea4c7..e0b1e58  main -> main
+leaneleclercq@macbookairdeleane bolus-controller % # Récupérer l'URL du service déployé
+export BOLUS_SERVICE_URL=$(gcloud run services describe bolus-controller --region=europe-west1 --format='value(status.url)')
+
+# Lancer les tests E2E
+uv run pytest tests/test_e2e.py -v
+============================================================================================= test session starts ==============================================================================================
+platform darwin -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0 -- /Users/leaneleclercq/bolus-controller/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/leaneleclercq/bolus-controller
+configfile: pyproject.toml
+plugins: anyio-4.16.0, asyncio-1.5.0, respx-0.23.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 7 items
+
+tests/test_e2e.py::TestMealBolusEndpointE2E::test_meal_bolus_returns_valid_response PASSED                                                                                                               [ 14%]
+tests/test_e2e.py::TestMealBolusEndpointE2E::test_meal_bolus_validates_carbs PASSED                                                                                                                      [ 28%]
+tests/test_e2e.py::TestMealBolusEndpointE2E::test_meal_bolus_response_time PASSED                                                                                                                        [ 42%]
+tests/test_e2e.py::TestHealthEndpointE2E::test_health_check_returns_valid_response PASSED                                                                                                                [ 57%]
+tests/test_e2e.py::TestHealthEndpointE2E::test_health_check_status_consistency PASSED                                                                                                                    [ 71%]
+tests/test_e2e.py::TestOpenAPIE2E::test_openapi_docs_available PASSED                                                                                                                                    [ 85%]
+tests/test_e2e.py::TestOpenAPIE2E::test_openapi_json_available PASSED                                                                                                                                    [100%]
+
+============================================================================================== 7 passed in 2.29s ===============================================================================================
+leaneleclercq@macbookairdeleane bolus-controller % # Si BOLUS_SERVICE_URL n'est pas déjà définie
+export BOLUS_SERVICE_URL=$(gcloud run services describe bolus-controller --region=europe-west1 --format='value(status.url)')
+
+uv run pytest tests/ -v
+============================================================================================= test session starts ==============================================================================================
+platform darwin -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0 -- /Users/leaneleclercq/bolus-controller/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/leaneleclercq/bolus-controller
+configfile: pyproject.toml
+plugins: anyio-4.16.0, asyncio-1.5.0, respx-0.23.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 32 items
+
+tests/test_e2e.py::TestMealBolusEndpointE2E::test_meal_bolus_returns_valid_response PASSED                                                                                                               [  3%]
+tests/test_e2e.py::TestMealBolusEndpointE2E::test_meal_bolus_validates_carbs PASSED                                                                                                                      [  6%]
+tests/test_e2e.py::TestMealBolusEndpointE2E::test_meal_bolus_response_time PASSED                                                                                                                        [  9%]
+tests/test_e2e.py::TestHealthEndpointE2E::test_health_check_returns_valid_response PASSED                                                                                                                [ 12%]
+tests/test_e2e.py::TestHealthEndpointE2E::test_health_check_status_consistency PASSED                                                                                                                    [ 15%]
+tests/test_e2e.py::TestOpenAPIE2E::test_openapi_docs_available PASSED                                                                                                                                    [ 18%]
+tests/test_e2e.py::TestOpenAPIE2E::test_openapi_json_available PASSED                                                                                                                                    [ 21%]
+tests/test_integration.py::TestMealBolusEndpoint::test_meal_bolus_success PASSED                                                                                                                         [ 25%]
+tests/test_integration.py::TestMealBolusEndpoint::test_meal_bolus_with_correction PASSED                                                                                                                 [ 28%]
+tests/test_integration.py::TestMealBolusEndpoint::test_meal_bolus_exceeds_max_dose PASSED                                                                                                                [ 31%]
+tests/test_integration.py::TestMealBolusEndpoint::test_meal_bolus_invalid_carbs_zero PASSED                                                                                                              [ 34%]
+tests/test_integration.py::TestMealBolusEndpoint::test_meal_bolus_invalid_carbs_negative PASSED                                                                                                          [ 37%]
+tests/test_integration.py::TestMealBolusEndpoint::test_meal_bolus_invalid_carbs_too_high PASSED                                                                                                          [ 40%]
+tests/test_integration.py::TestHealthEndpoint::test_health_check_healthy PASSED                                                                                                                          [ 43%]
+tests/test_integration.py::TestHealthEndpoint::test_health_check_degraded PASSED                                                                                                                         [ 46%]
+tests/test_integration.py::TestHealthEndpoint::test_health_check_degraded_on_http_error PASSED                                                                                                           [ 50%]
+tests/test_integration.py::TestOpenAPI::test_openapi_available PASSED                                                                                                                                    [ 53%]
+tests/test_integration.py::TestOpenAPI::test_openapi_docs_available PASSED                                                                                                                               [ 56%]
+tests/test_unit.py::TestMealBolusRequestModel::test_valid_carbs PASSED                                                                                                                                   [ 59%]
+tests/test_unit.py::TestMealBolusRequestModel::test_carbs_at_maximum PASSED                                                                                                                              [ 62%]
+tests/test_unit.py::TestMealBolusRequestModel::test_carbs_above_maximum PASSED                                                                                                                           [ 65%]
+tests/test_unit.py::TestMealBolusRequestModel::test_carbs_zero_or_negative PASSED                                                                                                                        [ 68%]
+tests/test_unit.py::TestCalculateMealBolus::test_standard_meal PASSED                                                                                                                                    [ 71%]
+tests/test_unit.py::TestCalculateMealBolus::test_small_meal PASSED                                                                                                                                       [ 75%]
+tests/test_unit.py::TestCalculateMealBolus::test_at_max_dose PASSED                                                                                                                                      [ 78%]
+tests/test_unit.py::TestCalculateMealBolus::test_above_max_dose_capped PASSED                                                                                                                            [ 81%]
+tests/test_unit.py::TestCalculateCorrectionDose::test_below_threshold_no_correction PASSED                                                                                                               [ 84%]
+tests/test_unit.py::TestCalculateCorrectionDose::test_just_below_threshold_no_correction PASSED                                                                                                          [ 87%]
+tests/test_unit.py::TestCalculateCorrectionDose::test_above_threshold_correction PASSED                                                                                                                  [ 90%]
+tests/test_unit.py::TestCalculateCorrectionDose::test_high_glucose_capped PASSED                                                                                                                         [ 93%]
+tests/test_unit.py::TestServiceError::test_error_with_message PASSED                                                                                                                                     [ 96%]
+tests/test_unit.py::TestServiceError::test_error_with_status_code PASSED                                                                                                                                 [100%]
+
+=============================================================================================== warnings summary ===============================================================================================
+.venv/lib/python3.11/site-packages/fastapi/testclient.py:1
+  /Users/leaneleclercq/bolus-controller/.venv/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================================================================================== 32 passed, 1 warning in 2.78s =========================================================================================
+leaneleclercq@macbookairdeleane bolus-controller % export PATIENT_URL=$(gcloud run services describe patient-simulator --region=europe-west1 --format='value(status.url)')
+curl -X POST "$PATIENT_URL/reset"
+{"glucose_level":100.0,"insulin_active":0.0,"carbs_active":0.0,"last_update":"2026-12-02T11:04:06.053539Z"}%
+leaneleclercq@macbookairdeleane bolus-controller % git add .
+git commit -m "feat(bolus): complete Bolus Controller"
+git tag -a tp4 -m "TP 4: Bolus Controller"
+git push origin main tp4
+[main 08c67b1] feat(bolus): complete Bolus Controller
+ 2 files changed, 220 insertions(+), 2 deletions(-)
+ create mode 100644 tests/test_e2e.py
+Enumerating objects: 9, done.
+Counting objects: 100% (9/9), done.
+Delta compression using up to 8 threads
+Compressing objects: 100% (6/6), done.
+Writing objects: 100% (6/6), 3.26 KiB | 3.26 MiB/s, done.
+Total 6 (delta 1), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (1/1), completed with 1 local object.
+To https://github.com/leaneleclercq/bolus-controller.git
+   e0b1e58..08c67b1  main -> main
+ * [new tag]         tp4 -> tp4
+leaneleclercq@macbookairdeleane bolus-controller % for SERVICE in patient-simulator cgm-service pump-service bolus-controller; do
+  gcloud run services remove-iam-policy-binding $SERVICE \
+    --region=europe-west1 \
+    --member=allUsers \
+    --role=roles/run.invoker
+done
+Updated IAM policy for service [patient-simulator].
+etag: BwZhpJwb_00=
+version: 1
+Updated IAM policy for service [cgm-service].
+etag: BwZhpJw-AWU=
+version: 1
+Updated IAM policy for service [pump-service].
+etag: BwZhpJxdZ-A=
+version: 1
+Updated IAM policy for service [bolus-controller].
+etag: BwZhpJx3Kj4=
+version: 1
+leaneleclercq@macbookairdeleane bolus-controller % for SERVICE in patient-simulator cgm-service pump-service bolus-controller; do
+  echo "$SERVICE $(curl -s -o /dev/null -w '%{http_code}' "$(gcloud run services describe $SERVICE --region=europe-west1 --format='value(status.url)')/")"
+done
+patient-simulator 200
+cgm-service 404
+pump-service 404
+bolus-controller 404
+leaneleclercq@macbookairdeleane bolus-controller % # Récupérer les URLs des services dépendants
+export CGM_URL=$(gcloud run services describe cgm-service --region=europe-west1 --format='value(status.url)')
+export PUMP_URL=$(gcloud run services describe pump-service --region=europe-west1 --format='value(status.url)')
+
+# Depuis la racine du repository bolus-controller
+gcloud run deploy bolus-controller \
+  --source . \
+  --region europe-west1 \
+  --allow-unauthenticated \
+  --set-env-vars="BOLUS_CGM_URL=${CGM_URL},BOLUS_PUMP_URL=${PUMP_URL}"
+Building using Dockerfile and deploying container to Cloud Run service [bolus-controller] in project [woven-voyage-513611-m8] region [europe-west1]
+✓ Building and deploying... Done.
+  ✓ Validating configuration...
+  ✓ Uploading sources...
+  ✓ Building Container... Logs are available at [ https://console.cloud.google.
+  com/cloud-build/builds;region=europe-west1/f9366ab2-3896-4844-94e6-327eb0afe2
+  3f?project=192328243593 ].
+  ✓ Creating Revision...
+  ✓ Routing traffic...
+  ✓ Setting IAM Policy...
+Done.
+Service [bolus-controller] revision [bolus-controller-00002-svx] has been deployed and is serving 100 percent of traffic.
+Service URL: https://bolus-controller-192328243593.europe-west1.run.app
+leaneleclercq@macbookairdeleane bolus-controller % # Récupérer les URLs des services dépendants
+export CGM_URL=$(gcloud run services describe cgm-service --region=europe-west1 --format='value(status.url)')
+export PUMP_URL=$(gcloud run services describe pump-service --region=europe-west1 --format='value(status.url)')
+
+# Depuis la racine du repository bolus-controller
+gcloud run deploy bolus-controller \
+  --source . \
+  --region europe-west1 \
+  --allow-unauthenticated \
+  --set-env-vars="BOLUS_CGM_URL=${CGM_URL},BOLUS_PUMP_URL=${PUMP_URL}"
+Building using Dockerfile and deploying container to Cloud Run service [bolus-controller] in project [woven-voyage-513611-m8] region [europe-west1]
+✓ Building and deploying... Done.
+  ✓ Validating configuration...
+  ✓ Uploading sources...
+  ✓ Building Container... Logs are available at [ https://console.cloud.google.
+  com/cloud-build/builds;region=europe-west1/ae8738b2-89d7-4d93-9a48-25010a6d2b
+  27?project=192328243593 ].
+  ✓ Creating Revision...
+  ✓ Routing traffic...
+  ✓ Setting IAM Policy...
+Done.
+Service [bolus-controller] revision [bolus-controller-00003-n97] has been deployed and is serving 100 percent of traffic.
+Service URL: https://bolus-controller-192328243593.europe-west1.run.app
+leaneleclercq@macbookairdeleane bolus-controller % gcloud config list
+[compute]
+region = europe-west1
+[core]
+account = leane.leclercq4@gmail.com
+disable_usage_reporting = True
+project = woven-voyage-513611-m8
+
+Your active configuration is: [dexcom-architecture-tp]
+leaneleclercq@macbookairdeleane bolus-controller % gcloud run services add-iam-policy-binding bolus-controller \
+  --region=europe-west1 --member=allUsers --role=roles/run.invoker
+gcloud run services describe bolus-controller --region=europe-west1 --format='value(status.url)'
+Updated IAM policy for service [bolus-controller].
+bindings:
+- members:
+  - allUsers
+  role: roles/run.invoker
+etag: BwZhpw5a69o=
+version: 1
+https://bolus-controller-wbuiz4mnoq-ew.a.run.app
+leaneleclercq@macbookairdeleane bolus-controller % curl -s -o /dev/null -w "%{http_code}\n" $(gcloud run services describe bolus-controller --region=europe-west1 --format='value(status.url)')/health
+200
+leaneleclercq@macbookairdeleane bolus-controller % curl -X POST https://bolus-controller-192328243593.europe-west1.run.app/meal-bolus \
+  -H "Content-Type: application/json" \
+  -d '{"carbs": 60}'
+{"detail":"Erreur interne du service"}%
+leaneleclercq@macbookairdeleane bolus-controller % # Récupérer l'URL du service déployé
+export BOLUS_SERVICE_URL=$(gcloud run services describe bolus-controller --region=europe-west1 --format='value(status.url)')
+
+# Lancer les tests E2E
+uv run pytest tests/test_e2e.py -v
+================================================================================ test session starts ================================================================================
+platform darwin -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0 -- /Users/leaneleclercq/bolus-controller/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/leaneleclercq/bolus-controller
+configfile: pyproject.toml
+plugins: anyio-4.16.0, asyncio-1.5.0, respx-0.23.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 7 items
+
+tests/test_e2e.py::TestMealBolusEndpointE2E::test_meal_bolus_returns_valid_response PASSED                                                                                    [ 14%]
+tests/test_e2e.py::TestMealBolusEndpointE2E::test_meal_bolus_validates_carbs PASSED                                                                                           [ 28%]
+tests/test_e2e.py::TestMealBolusEndpointE2E::test_meal_bolus_response_time PASSED                                                                                             [ 42%]
+tests/test_e2e.py::TestHealthEndpointE2E::test_health_check_returns_valid_response PASSED                                                                                     [ 57%]
+tests/test_e2e.py::TestHealthEndpointE2E::test_health_check_status_consistency PASSED                                                                                         [ 71%]
+tests/test_e2e.py::TestOpenAPIE2E::test_openapi_docs_available PASSED                                                                                                         [ 85%]
+tests/test_e2e.py::TestOpenAPIE2E::test_openapi_json_available PASSED                                                                                                         [100%]
+
+================================================================================= 7 passed in 3.01s =================================================================================
+leaneleclercq@macbookairdeleane bolus-controller % # Si BOLUS_SERVICE_URL n'est pas déjà définie
+export BOLUS_SERVICE_URL=$(gcloud run services describe bolus-controller --region=europe-west1 --format='value(status.url)')
+
+uv run pytest tests/ -v
+================================================================================ test session starts ================================================================================
+platform darwin -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0 -- /Users/leaneleclercq/bolus-controller/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/leaneleclercq/bolus-controller
+configfile: pyproject.toml
+plugins: anyio-4.16.0, asyncio-1.5.0, respx-0.23.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 32 items
+
+tests/test_e2e.py::TestMealBolusEndpointE2E::test_meal_bolus_returns_valid_response PASSED                                                                                    [  3%]
+tests/test_e2e.py::TestMealBolusEndpointE2E::test_meal_bolus_validates_carbs PASSED                                                                                           [  6%]
+tests/test_e2e.py::TestMealBolusEndpointE2E::test_meal_bolus_response_time PASSED                                                                                             [  9%]
+tests/test_e2e.py::TestHealthEndpointE2E::test_health_check_returns_valid_response PASSED                                                                                     [ 12%]
+tests/test_e2e.py::TestHealthEndpointE2E::test_health_check_status_consistency PASSED                                                                                         [ 15%]
+tests/test_e2e.py::TestOpenAPIE2E::test_openapi_docs_available PASSED                                                                                                         [ 18%]
+tests/test_e2e.py::TestOpenAPIE2E::test_openapi_json_available PASSED                                                                                                         [ 21%]
+tests/test_integration.py::TestMealBolusEndpoint::test_meal_bolus_success PASSED                                                                                              [ 25%]
+tests/test_integration.py::TestMealBolusEndpoint::test_meal_bolus_with_correction PASSED                                                                                      [ 28%]
+tests/test_integration.py::TestMealBolusEndpoint::test_meal_bolus_exceeds_max_dose PASSED                                                                                     [ 31%]
+tests/test_integration.py::TestMealBolusEndpoint::test_meal_bolus_invalid_carbs_zero PASSED                                                                                   [ 34%]
+tests/test_integration.py::TestMealBolusEndpoint::test_meal_bolus_invalid_carbs_negative PASSED                                                                               [ 37%]
+tests/test_integration.py::TestMealBolusEndpoint::test_meal_bolus_invalid_carbs_too_high PASSED                                                                               [ 40%]
+tests/test_integration.py::TestHealthEndpoint::test_health_check_healthy PASSED                                                                                               [ 43%]
+tests/test_integration.py::TestHealthEndpoint::test_health_check_degraded PASSED                                                                                              [ 46%]
+tests/test_integration.py::TestHealthEndpoint::test_health_check_degraded_on_http_error PASSED                                                                                [ 50%]
+tests/test_integration.py::TestOpenAPI::test_openapi_available PASSED                                                                                                         [ 53%]
+tests/test_integration.py::TestOpenAPI::test_openapi_docs_available PASSED                                                                                                    [ 56%]
+tests/test_unit.py::TestMealBolusRequestModel::test_valid_carbs PASSED                                                                                                        [ 59%]
+tests/test_unit.py::TestMealBolusRequestModel::test_carbs_at_maximum PASSED                                                                                                   [ 62%]
+tests/test_unit.py::TestMealBolusRequestModel::test_carbs_above_maximum PASSED                                                                                                [ 65%]
+tests/test_unit.py::TestMealBolusRequestModel::test_carbs_zero_or_negative PASSED                                                                                             [ 68%]
+tests/test_unit.py::TestCalculateMealBolus::test_standard_meal PASSED                                                                                                         [ 71%]
+tests/test_unit.py::TestCalculateMealBolus::test_small_meal PASSED                                                                                                            [ 75%]
+tests/test_unit.py::TestCalculateMealBolus::test_at_max_dose PASSED                                                                                                           [ 78%]
+tests/test_unit.py::TestCalculateMealBolus::test_above_max_dose_capped PASSED                                                                                                 [ 81%]
+tests/test_unit.py::TestCalculateCorrectionDose::test_below_threshold_no_correction PASSED                                                                                    [ 84%]
+tests/test_unit.py::TestCalculateCorrectionDose::test_just_below_threshold_no_correction PASSED                                                                               [ 87%]
+tests/test_unit.py::TestCalculateCorrectionDose::test_above_threshold_correction PASSED                                                                                       [ 90%]
+tests/test_unit.py::TestCalculateCorrectionDose::test_high_glucose_capped PASSED                                                                                              [ 93%]
+tests/test_unit.py::TestServiceError::test_error_with_message PASSED                                                                                                          [ 96%]
+tests/test_unit.py::TestServiceError::test_error_with_status_code PASSED                                                                                                      [100%]
+
+================================================================================= warnings summary ==================================================================================
+.venv/lib/python3.11/site-packages/fastapi/testclient.py:1
+  /Users/leaneleclercq/bolus-controller/.venv/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================================================================== 32 passed, 1 warning in 3.26s ===========================================================================
+leaneleclercq@macbookairdeleane bolus-controller % # Récupérer les URLs des services dépendants
+export CGM_URL=$(gcloud run services describe cgm-service --region=europe-west1 --format='value(status.url)')
+export PUMP_URL=$(gcloud run services describe pump-service --region=europe-west1 --format='value(status.url)')
+
+# Depuis la racine du repository bolus-controller
+gcloud run deploy bolus-controller \
+  --source . \
+  --region europe-west1 \
+  --allow-unauthenticated \
+  --set-env-vars="BOLUS_CGM_URL=${CGM_URL},BOLUS_PUMP_URL=${PUMP_URL}"
+Building using Dockerfile and deploying container to Cloud Run service [bolus-controller] in project [woven-voyage-513611-m8] region [europe-west1]
+✓ Building and deploying... Done.
+  ✓ Validating configuration...
+  ✓ Uploading sources...
+  ✓ Building Container... Logs are available at [ https://console.cloud.google.
+  com/cloud-build/builds;region=europe-west1/cab523da-5c3e-4918-8d7d-09c4e81086
+  dc?project=192328243593 ].
+  ✓ Creating Revision...
+  ✓ Routing traffic...
+  ✓ Setting IAM Policy...
+Done.
+Service [bolus-controller] revision [bolus-controller-00004-zmh] has been deployed and is serving 100 percent of traffic.
+Service URL: https://bolus-controller-192328243593.europe-west1.run.app
+leaneleclercq@macbookairdeleane bolus-controller % curl -X POST https://bolus-controller-192328243593.europe-west1.run.app/meal-bolus \
+  -H "Content-Type: application/json" \
+  -d '{"carbs": 60}'
+{"detail":"Erreur interne du service"}%
+leaneleclercq@macbookairdeleane bolus-controller % # Récupérer les URLs des services dépendants
+export CGM_URL=$(gcloud run services describe cgm-service --region=europe-west1 --format='value(status.url)')
+export PUMP_URL=$(gcloud run services describe pump-service --region=europe-west1 --format='value(status.url)')
+
+# Depuis la racine du repository bolus-controller
+gcloud run deploy bolus-controller \
+  --source . \
+  --region europe-west1 \
+  --allow-unauthenticated \
+  --set-env-vars="BOLUS_CGM_URL=${CGM_URL},BOLUS_PUMP_URL=${PUMP_URL}"
+Building using Dockerfile and deploying container to Cloud Run service [bolus-controller] in project [woven-voyage-513611-m8] region [europe-west1]
+✓ Building and deploying... Done.
+  ✓ Validating configuration...
+  ✓ Uploading sources...
+  ✓ Building Container... Logs are available at [ https://console.cloud.google.
+  com/cloud-build/builds;region=europe-west1/6aecb18a-47bb-48cb-98ef-bc37066ca8
+  ab?project=192328243593 ].
+  ✓ Creating Revision...
+  ✓ Routing traffic...
+  ✓ Setting IAM Policy...
+Done.
+Service [bolus-controller] revision [bolus-controller-00005-t57] has been deployed and is serving 100 percent of traffic.
+Service URL: https://bolus-controller-192328243593.europe-west1.run.app
+leaneleclercq@macbookairdeleane bolus-controller % for SERVICE in patient-simulator cgm-service pump-service bolus-controller; do
+  gcloud run services remove-iam-policy-binding $SERVICE \
+    --region=europe-west1 \
+    --member=allUsers \
+    --role=roles/run.invoker
+done
+ERROR: (gcloud.run.services.remove-iam-policy-binding) Policy binding with the specified principal, role, and condition not found!
+ERROR: (gcloud.run.services.remove-iam-policy-binding) Policy binding with the specified principal, role, and condition not found!
+ERROR: (gcloud.run.services.remove-iam-policy-binding) Policy binding with the specified principal, role, and condition not found!
+Updated IAM policy for service [bolus-controller].
+etag: BwZhqBl4KzY=
+version: 1
+leaneleclercq@macbookairdeleane bolus-controller % clear
+leaneleclercq@macbookairdeleane bolus-controller % for SERVICE in patient-simulator cgm-service pump-service; do
+  gcloud run services add-iam-policy-binding $SERVICE \
+    --region=europe-west1 \
+    --member=allUsers \
+    --role=roles/run.invoker
+done
+Updated IAM policy for service [patient-simulator].
+bindings:
+- members:
+  - allUsers
+  role: roles/run.invoker
+etag: BwZhqB1HV0o=
+version: 1
+Updated IAM policy for service [cgm-service].
+bindings:
+- members:
+  - allUsers
+  role: roles/run.invoker
+etag: BwZhqB1dh_Y=
+version: 1
+Updated IAM policy for service [pump-service].
+bindings:
+- members:
+  - allUsers
+  role: roles/run.invoker
+etag: BwZhqB1zQZs=
+version: 1
+leaneleclercq@macbookairdeleane bolus-controller % for SERVICE in patient-simulator cgm-service pump-service; do
+  echo "$SERVICE $(curl -s -o /dev/null -w '%{http_code}' "$(gcloud run services describe $SERVICE --region=europe-west1 --format='value(status.url)')/")"
+done
+patient-simulator 200
+cgm-service 404
+^C%
+leaneleclercq@macbookairdeleane bolus-controller % for SERVICE in patient-simulator cgm-service pump-service; do
+  echo "$SERVICE $(curl -s -o /dev/null -w '%{http_code}' "$(gcloud run services describe $SERVICE --region=europe-west1 --format='value(status.url)')/")"
+done
+patient-simulator 200
+cgm-service 404
+pump-service 000
+leaneleclercq@macbookairdeleane bolus-controller % # Récupérer l'URL du Patient Simulator
+export PATIENT_URL=$(gcloud run services describe patient-simulator --region=europe-west1 --format='value(status.url)')
+
+# Remettre demo-patient à 100 mg/dL, sans insuline ni glucides
+curl -X POST "$PATIENT_URL/reset"
+echo
+
+# Lui donner un repas de 200 g de glucides
+curl -X POST "$PATIENT_URL/consume" \
+  -H "Content-Type: application/json" \
+  -d '{"carbs": 200}'
+echo
+{"glucose_level":100.0,"insulin_active":0.0,"carbs_active":0.0,"last_update":"2026-12-02T15:28:07.016038Z"}
+{"message":"Ajout de 200.0g de glucides"}
+leaneleclercq@macbookairdeleane bolus-controller % gcloud services enable \
+  pubsub.googleapis.com \
+  cloudfunctions.googleapis.com \
+  eventarc.googleapis.com \
+  cloudscheduler.googleapis.com
+Operation "operations/acf.p2-192328243593-7b0a95d6-7c8d-448e-8903-dbfaac7498f7" finished successfully.
+leaneleclercq@macbookairdeleane bolus-controller % gcloud services list --enabled | grep -E "(pubsub|cloudfunctions|eventarc|cloudscheduler)"
+cloudfunctions.googleapis.com        Cloud Functions API
+cloudscheduler.googleapis.com        Cloud Scheduler API
+eventarc.googleapis.com              Eventarc API
+pubsub.googleapis.com                Cloud Pub/Sub API
+leaneleclercq@macbookairdeleane bolus-controller % # Sujet des mesures de glycémie (CGM Service -> Insulin Controller)
+gcloud pubsub topics create glucose-readings
+
+# Sujet des commandes d'injection (Insulin Controller -> Pump Service)
+gcloud pubsub topics create injection-commands
+
+# Vérifier
+gcloud pubsub topics list
+Created topic [projects/woven-voyage-513611-m8/topics/glucose-readings].
+Created topic [projects/woven-voyage-513611-m8/topics/injection-commands].
+---
+name: projects/woven-voyage-513611-m8/topics/injection-commands
+---
+name: projects/woven-voyage-513611-m8/topics/glucose-readings
+leaneleclercq@macbookairdeleane bolus-controller % cd ..
+leaneleclercq@macbookairdeleane ~ % git clone https://github.com/leaneleclercq/insulin-controller.git
+% cd insulin-controller
+Cloning into 'insulin-controller'...
+remote: Enumerating objects: 5, done.
+remote: Counting objects: 100% (5/5), done.
+remote: Compressing objects: 100% (5/5), done.
+remote: Total 5 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+Receiving objects: 100% (5/5), done.
+fg: no current job
+leaneleclercq@macbookairdeleane ~ % cd insulin-controller
+leaneleclercq@macbookairdeleane insulin-controller % # Depuis la racine du dépôt insulin-controller
+uv init --name insulin-controller --python 3.11 --no-package
+
+# Dépendances principales
+uv add functions-framework cloudevents google-cloud-pubsub google-cloud-firestore pydantic dynaconf
+
+# Dépendances de développement (pour les tests)
+uv add --dev pytest httpx
+Initialized project `insulin-controller`
+Using CPython 3.11.2 interpreter at: /usr/local/bin/python3.11
+Creating virtual environment at: .venv
+Resolved 49 packages in 473ms
+Prepared 22 packages in 2.93s
+Installed 48 packages in 88ms
+ + annotated-types==0.8.0
+ + anyio==4.16.0
+ + blinker==1.9.0
+ + certifi==2026.11.20
+ + cffi==2.1.1
+ + charset-normalizer==3.5.3
+ + click==8.5.1
+ + cloudevents==1.12.0
+ + cryptography==51.0.0
+ + deprecation==2.1.0
+ + dynaconf==3.3.5
+ + flask==3.1.3
+ + functions-framework==3.10.2
+ + google-api-core==2.44.0
+ + google-auth==2.63.1
+ + google-cloud-core==2.8.0
+ + google-cloud-firestore==2.34.1
+ + google-cloud-pubsub==2.44.0
+ + googleapis-common-protos==1.76.0
+ + grpc-google-iam-v1==0.14.6
+ + grpcio==1.86.0
+ + grpcio-status==1.86.0
+ + gunicorn==27.0.1
+ + h11==0.16.0
+ + idna==3.20
+ + itsdangerous==2.2.0
+ + jinja2==3.1.6
+ + markupsafe==3.0.4
+ + opentelemetry-api==1.45.3
+ + opentelemetry-sdk==1.45.3
+ + opentelemetry-semantic-conventions==0.66b3
+ + packaging==26.4
+ + proto-plus==1.29.0
+ + protobuf==7.36.2
+ + pyasn1==0.6.5
+ + pyasn1-modules==0.4.2
+ + pycparser==3.12
+ + pydantic==2.14.4
+ + pydantic-core==2.50.5
+ + requests==2.34.2
+ + starlette==1.10.0
+ + typing-extensions==4.16.0
+ + typing-inspection==0.4.5
+ + urllib3==2.8.0
+ + uvicorn==0.55.0
+ + uvicorn-worker==0.4.0
+ + watchdog==7.1.1
+ + werkzeug==3.1.9
+Resolved 56 packages in 89ms
+Installed 6 packages in 15ms
+ + httpcore==1.0.9
+ + httpx==0.29.0
+ + iniconfig==2.3.1
+ + pluggy==1.7.0
+ + pygments==2.21.0
+ + pytest==9.2.0
+leaneleclercq@macbookairdeleane insulin-controller % uv run pytest tests/test_calculator.py -v
+================================================================================ test session starts ================================================================================
+platform darwin -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0 -- /Users/leaneleclercq/insulin-controller/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/leaneleclercq/insulin-controller
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collected 0 items / 1 error
+
+====================================================================================== ERRORS =======================================================================================
+_____________________________________________________________________ ERROR collecting tests/test_calculator.py _____________________________________________________________________
+ImportError while importing test module '/Users/leaneleclercq/insulin-controller/tests/test_calculator.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.11/lib/python3.11/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_calculator.py:4: in <module>
+    from insulin_calculator import (
+E   ImportError: cannot import name 'calculate_meal_bolus' from 'insulin_calculator' (unknown location)
+============================================================================== short test summary info ==============================================================================
+ERROR tests/test_calculator.py
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+================================================================================= 1 error in 0.06s ==================================================================================
+leaneleclercq@macbookairdeleane insulin-controller % ls -la
+total 544
+drwxr-xr-x@ 14 leaneleclercq  staff     448  2 déc.  16:38 .
+drwxr-xr-x+ 73 leaneleclercq  staff    2336  2 déc.  16:33 ..
+drwxr-xr-x@ 12 leaneleclercq  staff     384  2 déc.  16:33 .git
+-rw-r--r--@  1 leaneleclercq  staff    4698  2 déc.  16:33 .gitignore
+drwxr-xr-x@  6 leaneleclercq  staff     192  2 déc.  16:38 .pytest_cache
+-rw-r--r--@  1 leaneleclercq  staff       5  2 déc.  16:34 .python-version
+drwxr-xr-x@  8 leaneleclercq  staff     256  2 déc.  16:34 .venv
+drwxr-xr-x@  3 leaneleclercq  staff      96  2 déc.  16:36 insulin_calculator
+-rw-r--r--@  1 leaneleclercq  staff    1070  2 déc.  16:33 LICENSE
+-rw-r--r--@  1 leaneleclercq  staff      96  2 déc.  16:34 main.py
+-rw-r--r--@  1 leaneleclercq  staff     487  2 déc.  16:37 pyproject.toml
+-rw-r--r--@  1 leaneleclercq  staff     109  2 déc.  16:33 README.md
+drwxr-xr-x@  4 leaneleclercq  staff     128  2 déc.  16:38 tests
+-rw-r--r--@  1 leaneleclercq  staff  247693  2 déc.  16:34 uv.lock
+leaneleclercq@macbookairdeleane insulin-controller % ls -la insulin_calculator
+total 0
+drwxr-xr-x@  3 leaneleclercq  staff   96  2 déc.  16:36 .
+drwxr-xr-x@ 14 leaneleclercq  staff  448  2 déc.  16:38 ..
+drwxr-xr-x@  5 leaneleclercq  staff  160  2 déc.  16:36 insulin_calculator
+leaneleclercq@macbookairdeleane insulin-controller % grep -R -n "def calculate_meal_bolus" insulin_calculator
+insulin_calculator/insulin_calculator/calculator.py:34:def calculate_meal_bolus(carbs: float, icr: float = ICR) -> float:
+leaneleclercq@macbookairdeleane insulin-controller % uv run python -c "import insulin_calculator; print(insulin_calculator.__file__); print(dir(insulin_calculator))"
+None
+['__doc__', '__file__', '__loader__', '__name__', '__package__', '__path__', '__spec__']
+leaneleclercq@macbookairdeleane insulin-controller % ls -la insulin_calculator/insulin_calculator
+total 32
+-rw-r--r--@ 1 leaneleclercq  staff   512  2 déc.  16:36 __init__.py
+drwxr-xr-x@ 5 leaneleclercq  staff   160  2 déc.  16:36 .
+drwxr-xr-x@ 3 leaneleclercq  staff    96  2 déc.  16:36 ..
+-rw-r--r--@ 1 leaneleclercq  staff  4358  2 déc.  16:37 calculator.py
+-rw-r--r--@ 1 leaneleclercq  staff   574  2 déc.  16:36 default.toml
+leaneleclercq@macbookairdeleane insulin-controller % PYTHONPATH="$PWD/insulin_calculator" uv run python -m pytest tests/test_calculator.py -v
+================================================================================ test session starts ================================================================================
+platform darwin -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0 -- /Users/leaneleclercq/insulin-controller/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/leaneleclercq/insulin-controller
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collected 16 items
+
+tests/test_calculator.py::TestMealBolus::test_standard_meal PASSED                                                                                                            [  6%]
+tests/test_calculator.py::TestMealBolus::test_zero_carbs PASSED                                                                                                               [ 12%]
+tests/test_calculator.py::TestMealBolus::test_negative_carbs_raises PASSED                                                                                                    [ 18%]
+tests/test_calculator.py::TestMealBolus::test_custom_icr PASSED                                                                                                               [ 25%]
+tests/test_calculator.py::TestMealBolus::test_invalid_icr_raises PASSED                                                                                                       [ 31%]
+tests/test_calculator.py::TestCorrection::test_no_iob PASSED                                                                                                                  [ 37%]
+tests/test_calculator.py::TestCorrection::test_with_iob PASSED                                                                                                                [ 43%]
+tests/test_calculator.py::TestCorrection::test_iob_covers_all PASSED                                                                                                          [ 50%]
+tests/test_calculator.py::TestCorrection::test_below_target PASSED                                                                                                            [ 56%]
+tests/test_calculator.py::TestCorrection::test_custom_isf PASSED                                                                                                              [ 62%]
+tests/test_calculator.py::TestCorrection::test_custom_target PASSED                                                                                                           [ 68%]
+tests/test_calculator.py::TestCorrection::test_custom_max_dose PASSED                                                                                                         [ 75%]
+tests/test_calculator.py::TestCorrection::test_invalid_parameters_raise PASSED                                                                                                [ 81%]
+tests/test_calculator.py::TestTotalDose::test_meal_and_correction PASSED                                                                                                      [ 87%]
+tests/test_calculator.py::TestTotalDose::test_capped_at_max PASSED                                                                                                            [ 93%]
+tests/test_calculator.py::TestTotalDose::test_custom_parameters PASSED                                                                                                        [100%]
+
+================================================================================ 16 passed in 0.65s =================================================================================
+leaneleclercq@macbookairdeleane insulin-controller % cat pyproject.toml
+[project]
+name = "insulin-controller"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "cloudevents>=1.12.0",
+    "dynaconf>=3.3.5",
+    "functions-framework>=3.10.2",
+    "google-cloud-firestore>=2.34.1",
+    "google-cloud-pubsub>=2.44.0",
+    "pydantic>=2.14.4",
+]
+
+[dependency-groups]
+dev = [
+  UW PICO 5.09                                                                             New Buffer
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                                                  [ Read 24 lines ]
+^G Get Help                   ^O WriteOut                   ^R Read File                  ^Y Prev Pg                    ^K Cut Text                   ^C Cur Pos
+^X Exit                       ^J Justify                    ^W Where is                   ^V Next Pg                    ^U UnCut Text                 ^T To Spell
+  UW PICO 5.09                                                                    File: pyproject.toml                                                                     Modified
+
+pythonpath = ["."][project]
+name = "insulin-controller"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "cloudevents>=1.12.0",
+    "dynaconf>=3.3.5",
+    "functions-framework>=3.10.2",
+    "google-cloud-firestore>=2.34.1",
+    "google-cloud-pubsub>=2.44.0",
+    "pydantic>=2.14.4",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["insulin_calculator", "."]
+testpaths = ["tests"]
+
+
+
+
+
+
+
+
+
+
+
+
+^G Get Help                   ^O WriteOut                   ^R Read File                  ^Y Prev Pg                    ^K Cut Text                   ^C Cur Pos
+^X Exit                       ^J Justify                    ^W Where is                   ^V Next Pg                    ^U UnCut Text                 ^T To Spell
+testpaths = ["tests"]
+
+
+
+
+
+
+
+
+
+
+
+
+^G Get Help                   ^O WriteOut                   ^R Read File                  ^Y Prev Pg                    ^K Cut Text                   ^C Cur Pos
+^X Exit                       ^J Justify                    ^W Where is                   ^V Next Pg                    ^U UnCut Text                 ^T To Spell
+testpaths = ["tests"]
