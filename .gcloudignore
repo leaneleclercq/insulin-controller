@@ -1,0 +1,11 @@
+# Fichiers envoyés au déploiement : main.py, iob_tracker.py, insulin_calculator/, settings.toml, requirements.txt, .python-version, LICENSE
+.gcloudignore
+.git
+.gitignore
+.venv/
+tests/
+README.md
+# Les dépendances viennent de requirements.txt, pas de pyproject.toml ni de uv.lock
+pyproject.toml
+uv.lock
+#!include:.gitignore
